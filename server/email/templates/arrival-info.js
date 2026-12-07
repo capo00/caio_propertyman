@@ -26,7 +26,7 @@ const TEXTS = {
     unpaid: (amount) => `Zatím neevidujeme doplatek ${amount}.`,
     parking: {
       title: "🚗 Parkování",
-      text: "Ideální místo k zaparkování je autobusová otočka, která se nachází přibližně 20 m před chalupou. Samozřejmě můžete parkovat také přímo na pozemku chalupy za vraty. Prosíme pouze, abyste nenechávali auto stát na příjezdové cestě, která slouží výhradně k průjezdu.",
+      text: "Ideální místo k zaparkování je autobusová otočka, která se nachází přibližně 20 m před roubenkou. Samozřejmě můžete parkovat také přímo na pozemku roubenky za vraty. Prosíme pouze, abyste nenechávali auto stát na příjezdové cestě, která slouží výhradně k průjezdu.",
     },
     entry: {
       title: "🔑 Vstup do roubenky",
@@ -38,7 +38,7 @@ const TEXTS = {
         `Zadejte kód ${code} a potvrďte.`,
         "Schránka se odemkne. Vyndejte klíče a schránku opět zavřete.",
       ],
-      keys: "Větší klíč je od hlavních dveří, menší klíč patří ke kůlně vedle chalupy, kde se nachází hlavní jistič pro případ nouze.",
+      keys: "Větší klíč je od hlavních dveří, menší klíč patří ke kůlně vedle roubenky, kde se nachází hlavní jistič pro případ nouze.",
     },
     water: {
       title: "💧 Teplá voda",
@@ -128,7 +128,7 @@ const TEXTS = {
     unpaid: (amount) => `Die Restzahlung von ${amount} ist bei uns noch nicht eingegangen.`,
     parking: {
       title: "🚗 Parken",
-      text: "Am besten parken Sie an der Bus-Wendeschleife, etwa 20 m vor dem Haus. Selbstverständlich können Sie auch direkt auf dem Grundstück hinter dem Tor parken. Wir bitten Sie nur, Ihr Auto nicht auf der Zufahrt abzustellen, die ausschließlich als Durchfahrt dient.",
+      text: "Am besten parken Sie an der Bus-Wendeschleife, etwa 20 m vor dem Blockhaus. Selbstverständlich können Sie auch direkt auf dem Grundstück hinter dem Tor parken. Wir bitten Sie nur, Ihr Auto nicht auf der Zufahrt abzustellen, die ausschließlich als Durchfahrt dient.",
     },
     entry: {
       title: "🔑 Zugang zum Haus",
@@ -140,7 +140,7 @@ const TEXTS = {
         `Geben Sie den Code ${code} ein und bestätigen Sie ihn.`,
         "Der Safe öffnet sich. Nehmen Sie die Schlüssel heraus und schließen Sie den Safe wieder.",
       ],
-      keys: "Der größere Schlüssel ist für die Haustür, der kleinere für den Schuppen neben dem Haus, in dem sich für den Notfall der Hauptschalter befindet.",
+      keys: "Der größere Schlüssel ist für die Haustür, der kleinere für den Schuppen neben dem Blockhaus, in dem sich für den Notfall der Hauptschalter befindet.",
     },
     water: {
       title: "💧 Warmwasser",
@@ -230,7 +230,7 @@ const TEXTS = {
     unpaid: (amount) => `Zatiaľ sme neprijali doplatok ${amount}.`,
     parking: {
       title: "🚗 Parkovanie",
-      text: "Ideálnym miestom na zaparkovanie je autobusové otočisko, ktoré sa nachádza približne 20 m pred chalupou. Samozrejme môžete parkovať aj priamo na pozemku chalupy za bránou. Prosíme len, aby ste nenechávali auto stáť na príjazdovej ceste, ktorá slúži výhradne na prejazd.",
+      text: "Ideálnym miestom na zaparkovanie je autobusové otočisko, ktoré sa nachádza približne 20 m pred zrubom. Samozrejme môžete parkovať aj priamo na pozemku zrubu za bránou. Prosíme len, aby ste nenechávali auto stáť na príjazdovej ceste, ktorá slúži výhradne na prejazd.",
     },
     entry: {
       title: "🔑 Vstup do zrubu",
@@ -242,7 +242,7 @@ const TEXTS = {
         `Zadajte kód ${code} a potvrďte.`,
         "Schránka sa odomkne. Vyberte kľúče a schránku opäť zatvorte.",
       ],
-      keys: "Väčší kľúč je od hlavných dverí, menší kľúč patrí ku kôlni vedľa chalupy, kde sa nachádza hlavný istič pre prípad núdze.",
+      keys: "Väčší kľúč je od hlavných dverí, menší kľúč patrí ku kôlni vedľa zrubu, kde sa nachádza hlavný istič pre prípad núdze.",
     },
     water: {
       title: "💧 Teplá voda",

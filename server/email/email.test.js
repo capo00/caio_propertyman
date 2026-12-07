@@ -351,3 +351,20 @@ test("arrival e-mail carries the owner's message and, with an unpaid balance, th
   assert.match(mail.text, /Zatím neevidujeme doplatek 4\s500\sKč\./);
   assert.ok(mail.attachments.some((a) => a.filename === "qr-platba-doplatek.png"));
 });
+
+// The house is always "roubenka" (sk "zrub"), never "chalupa" -- owner's style rule, the same
+// check as client/src/lsi/lsi.test.js does for the web. "e-chalupy" is a portal name and stays.
+test("e-mail templates say roubenka/zrub, never chalupa", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const dir = new URL("./templates/", import.meta.url);
+  const hits = readdirSync(dir)
+    .filter((file) => file.endsWith(".js"))
+    .flatMap((file) =>
+      readFileSync(new URL(file, dir), "utf8")
+        .split("\n")
+        .map((line, i) => [`${file}:${i + 1}`, line])
+        .filter(([, line]) => !line.trim().startsWith("//") && /chalup/i.test(line.replace(/e-chalupy/gi, ""))),
+    )
+    .map(([where]) => where);
+  assert.deepEqual(hits, []);
+});
