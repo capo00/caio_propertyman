@@ -7,11 +7,9 @@ import Heading from "../heading.jsx";
 import Button from "../button.jsx";
 import Photo from "../photo.jsx";
 import GalleryGrid from "../gallery-grid.jsx";
-import AmenityCard from "./amenity-card.jsx";
 import BelowFold from "../below-fold.jsx";
 import NotFound from "../not-found.jsx";
 import spaces from "./content.js";
-import amenities from "./amenities.js";
 import { getSpacePhotos, getSpaceUnits, getUnitPhotos } from "../../tools/space-photos.js";
 import { lsi } from "../../lsi/import-lsi.js";
 import { pagePath } from "../../tools/page-language.js";
@@ -43,10 +41,9 @@ const SpaceDetail = createVisualComponent({
 
     if (!space) return <NotFound />;
 
+    // The amenity cards ("Co tu najdete") are only on the /ubytovani overview: on the detail they
+    // repeated the space description almost word for word (removed 2026-12-07).
     const photos = getSpacePhotos(space);
-    const spaceAmenities = [...amenities]
-      .filter((item) => space.amenityCodes?.includes(item.code))
-      .sort((a, b) => a.order - b.order);
     const units = getSpaceUnits(space);
     const { prev, next } = getNeighbours(list, index);
 
@@ -55,7 +52,6 @@ const SpaceDetail = createVisualComponent({
     const flip = (variant) => (variant === "bg" ? "cream" : "bg");
     let tone = "bg";
     const unitVariants = units.map(() => (tone = flip(tone)));
-    const amenitiesVariant = units.length > 0 && spaceAmenities.length > 0 ? (tone = flip(tone)) : "bg";
     const navVariant = units.length > 0 ? flip(tone) : "cream";
 
     function renderUnit(unit, i) {
@@ -167,22 +163,6 @@ const SpaceDetail = createVisualComponent({
         {units.slice(0, 1).map((unit, i) => renderUnit(unit, i))}
         <BelowFold>
           {units.slice(1).map((unit, i) => renderUnit(unit, i + 1))}
-          {spaceAmenities.length > 0 && (
-            <Section variant={amenitiesVariant}>
-              <Heading level={2} lsi={lsi("pages", "space", "amenitiesHeading")} />
-
-              <Uu5Elements.Grid
-                templateColumns="repeat(auto-fit, minmax(260px, 1fr))"
-                rowGap={16}
-                columnGap={16}
-                className={Config.Css.css({ marginBlockStart: 28 })}
-              >
-                {spaceAmenities.map((amenity) => (
-                  <AmenityCard key={amenity.code} amenity={amenity} />
-                ))}
-              </Uu5Elements.Grid>
-            </Section>
-          )}
 
           <Section variant={navVariant}>
             <Uu5Elements.Grid

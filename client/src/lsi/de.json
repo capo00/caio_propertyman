@@ -88,7 +88,7 @@
         },
         "petiluzkova": {
           "title": "Schlafzimmer 3",
-          "description": "Doppelbett 160 × 200 cm\n3 × Einzelbett 90 × 200 cm\nZustellbett 140 × 200 cm"
+          "description": "Doppelbett 160 × 200 cm\n3 × Einzelbett 90 × 200 cm\nZustellbett 140 × 200 cm\nFernseher mit HDMI und USB (ohne Antenne)"
         }
       }
     },
@@ -171,6 +171,10 @@
       "question": "Wo können wir unsere Fahrräder unterstellen?",
       "answer": "Fahrräder und Roller können Sie überdacht und abschließbar unterstellen. Der Parkplatz liegt zwanzig Meter vom Haus entfernt."
     },
+    "tv": {
+      "question": "Gibt es einen Fernseher?",
+      "answer": "Ja, im Schlafzimmer 3. Eine Antenne gibt es im Haus nicht, also kein Fernsehprogramm – aber per HDMI schließen Sie einen Laptop an, und per USB-Stick laufen Filme oder Urlaubsfotos."
+    },
     "pets": {
       "question": "Dürfen wir einen Hund mitbringen?",
       "answer": "Ein Aufenthalt mit Hund ist nach vorheriger Absprache und individueller Genehmigung möglich. Kontaktieren Sie uns gerne, wir besprechen alles mit Ihnen."
@@ -199,7 +203,16 @@
     "lowerBathroom": "Bad im Erdgeschoss mit Dusche und Waschmaschine",
     "lowerBathroomWc": "Bad im Erdgeschoss – WC und Schrank",
     "upperBathroom": "Bad im Dachgeschoss mit Waschbecken und WC",
-    "upperBathroomShower": "Bad im Dachgeschoss mit Dusche"
+    "upperBathroomShower": "Bad im Dachgeschoss mit Dusche",
+    "granaryFront": "Der Speicher mit Sitzplatz unter Lichterketten",
+    "granarySeating": "Sitzplatz im Speicher mit altem Ofen",
+    "granaryInterior": "Im Speicher – Kommode und Esstisch",
+    "granaryDresser": "Holzkommode im Speicher",
+    "granaryTable": "Eckbank und Tisch im Speicher",
+    "granaryChest": "Truhe und Nähmaschinentisch im Speicher",
+    "smallBedroom": "Schlafzimmer 1 – Doppelbett unter dem Dachfenster",
+    "smallBedroomWindow": "Schlafzimmer 1 mit Kommode",
+    "playroom": "Spielzimmer mit Kaufladen und Kindertisch"
   },
   "pricing": {
     "kinds": {
@@ -292,7 +305,6 @@
     },
     "space": {
       "eyebrow": "Unterkunft",
-      "amenitiesHeading": "Was Sie hier finden",
       "backButton": "Zurück zur Unterkunft"
     },
     "cenik": {

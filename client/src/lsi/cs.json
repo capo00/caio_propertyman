@@ -88,7 +88,7 @@
         },
         "petiluzkova": {
           "title": "3. ložnice",
-          "description": "Manželská postel 160 × 200 cm\n3× jednolůžko 90 × 200 cm\nPřistýlka 140 × 200 cm"
+          "description": "Manželská postel 160 × 200 cm\n3× jednolůžko 90 × 200 cm\nPřistýlka 140 × 200 cm\nTelevize s HDMI a USB (bez antény)"
         }
       }
     },
@@ -171,6 +171,10 @@
       "question": "Kam dáme kola?",
       "answer": "Kola i koloběžky se dají uschovat a zamknout pod střechou. Parkoviště je dvacet metrů od domu."
     },
+    "tv": {
+      "question": "Je v chalupě televize?",
+      "answer": "Ano, ve 3. ložnici. Anténa na chalupě není, takže televizní program nechytíte, ale přes HDMI připojíte notebook a z flashky přes USB pustíte film nebo fotky z výletu."
+    },
     "pets": {
       "question": "Můžeme vzít psa?",
       "answer": "Pobyt s pejskem je možný po předchozí domluvě a individuálním schválení. Neváhejte nás kontaktovat, rádi s vámi vše probereme."
@@ -199,7 +203,16 @@
     "lowerBathroom": "Spodní koupelna se sprchovým koutem a pračkou",
     "lowerBathroomWc": "Spodní koupelna – WC a skříňka",
     "upperBathroom": "Vrchní koupelna s umyvadlem a WC",
-    "upperBathroomShower": "Vrchní koupelna se sprchovým koutem"
+    "upperBathroomShower": "Vrchní koupelna se sprchovým koutem",
+    "granaryFront": "Špejchar s posezením pod světýlky",
+    "granarySeating": "Posezení ve špejcharu s kamny",
+    "granaryInterior": "Ve špejcharu – komoda a jídelní stůl",
+    "granaryDresser": "Dřevěná komoda ve špejcharu",
+    "granaryTable": "Rohová lavice a stůl ve špejcharu",
+    "granaryChest": "Truhla a stolek ze šicího stroje ve špejcharu",
+    "smallBedroom": "1. ložnice – manželská postel pod střešním oknem",
+    "smallBedroomWindow": "1. ložnice s komodou",
+    "playroom": "Herníčka s obchodem a stolečkem pro děti"
   },
   "pricing": {
     "kinds": {
@@ -292,7 +305,6 @@
     },
     "space": {
       "eyebrow": "Ubytování",
-      "amenitiesHeading": "Co tu najdete",
       "backButton": "Zpět na ubytování"
     },
     "cenik": {

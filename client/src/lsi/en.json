@@ -88,7 +88,7 @@
         },
         "petiluzkova": {
           "title": "Bedroom 3",
-          "description": "Double bed 160 × 200 cm\n3 × single bed 90 × 200 cm\nExtra bed 140 × 200 cm"
+          "description": "Double bed 160 × 200 cm\n3 × single bed 90 × 200 cm\nExtra bed 140 × 200 cm\nTV with HDMI and USB (no aerial)"
         }
       }
     },
@@ -171,6 +171,10 @@
       "question": "Where can we keep our bikes?",
       "answer": "Bikes and scooters can be stored and locked up under cover. The car park is twenty metres from the house."
     },
+    "tv": {
+      "question": "Is there a TV?",
+      "answer": "Yes, in bedroom 3. There's no aerial at the cottage, so no broadcast channels, but you can connect a laptop via HDMI or play films and holiday photos from a USB stick."
+    },
     "pets": {
       "question": "Can we bring our dog?",
       "answer": "A stay with your dog is possible by prior arrangement and individual approval. Don't hesitate to contact us, we'll be happy to talk it all through with you."
@@ -199,7 +203,16 @@
     "lowerBathroom": "Ground-floor bathroom with shower and washing machine",
     "lowerBathroomWc": "Ground-floor bathroom – toilet and cabinet",
     "upperBathroom": "Attic bathroom with washbasin and toilet",
-    "upperBathroomShower": "Attic bathroom with shower"
+    "upperBathroomShower": "Attic bathroom with shower",
+    "granaryFront": "The granary with seating under fairy lights",
+    "granarySeating": "Seating in the granary with an old stove",
+    "granaryInterior": "Inside the granary – chest of drawers and dining table",
+    "granaryDresser": "Wooden chest of drawers in the granary",
+    "granaryTable": "Corner bench and table in the granary",
+    "granaryChest": "A chest and a sewing-machine table in the granary",
+    "smallBedroom": "Bedroom 1 – double bed under the roof window",
+    "smallBedroomWindow": "Bedroom 1 with a chest of drawers",
+    "playroom": "Playroom with a toy shop and a children's table"
   },
   "pricing": {
     "kinds": {
@@ -292,7 +305,6 @@
     },
     "space": {
       "eyebrow": "Accommodation",
-      "amenitiesHeading": "What you'll find here",
       "backButton": "Back to accommodation"
     },
     "cenik": {

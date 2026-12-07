@@ -88,7 +88,7 @@
         },
         "petiluzkova": {
           "title": "Spálňa 3",
-          "description": "Manželská posteľ 160 × 200 cm\n3 × jednolôžko 90 × 200 cm\nPrístelka 140 × 200 cm"
+          "description": "Manželská posteľ 160 × 200 cm\n3 × jednolôžko 90 × 200 cm\nPrístelka 140 × 200 cm\nTelevízor s HDMI a USB (bez antény)"
         }
       }
     },
@@ -171,6 +171,10 @@
       "question": "Kam dáme bicykle?",
       "answer": "Bicykle aj kolobežky sa dajú uschovať a zamknúť pod strechou. Parkovisko je dvadsať metrov od domu."
     },
+    "tv": {
+      "question": "Je na chalupe televízor?",
+      "answer": "Áno, v 3. spálni. Anténa na chalupe nie je, takže televízny program nechytíte, ale cez HDMI pripojíte notebook a z USB kľúča si pustíte film alebo fotky z výletu."
+    },
     "pets": {
       "question": "Môžeme si vziať psa?",
       "answer": "Pobyt so psíkom je možný po predchádzajúcej dohode a individuálnom schválení. Neváhajte nás kontaktovať, radi s vami všetko preberieme."
@@ -199,7 +203,16 @@
     "lowerBathroom": "Kúpeľňa na prízemí so sprchovým kútom a práčkou",
     "lowerBathroomWc": "Kúpeľňa na prízemí – WC a skrinka",
     "upperBathroom": "Kúpeľňa v podkroví s umývadlom a WC",
-    "upperBathroomShower": "Kúpeľňa v podkroví so sprchovým kútom"
+    "upperBathroomShower": "Kúpeľňa v podkroví so sprchovým kútom",
+    "granaryFront": "Sýpka s posedením pod svetielkami",
+    "granarySeating": "Posedenie v sýpke so starými kachľami",
+    "granaryInterior": "V sýpke – komoda a jedálenský stôl",
+    "granaryDresser": "Drevená komoda v sýpke",
+    "granaryTable": "Rohová lavica a stôl v sýpke",
+    "granaryChest": "Truhlica a stolík zo šijacieho stroja v sýpke",
+    "smallBedroom": "1. spálňa – manželská posteľ pod strešným oknom",
+    "smallBedroomWindow": "1. spálňa s komodou",
+    "playroom": "Herňa s obchodíkom a stolíkom pre deti"
   },
   "pricing": {
     "kinds": {
@@ -292,7 +305,6 @@
     },
     "space": {
       "eyebrow": "Ubytovanie",
-      "amenitiesHeading": "Čo tu nájdete",
       "backButton": "Späť na ubytovanie"
     },
     "cenik": {

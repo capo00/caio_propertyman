@@ -9,7 +9,8 @@
 //   `galleryCodes`  -- kódy z components/gallery/content.js (fotky prostoru; prázdné pole =
 //                      zatím žádné, detail vykreslí Photo placeholder se `placeholderTone`).
 //                      Prostor s `units` je nemá: fotky jsou u jednotek (`unit.galleryCodes`)
-//   `amenityCodes`  -- kódy z ./amenities.js (vybavení prostoru)
+//   `amenityCodes`  -- kódy z ./amenities.js (vybavení prostoru); na detailu se od 2026-12-07 nevykreslují,
+//                      texty karet opakovaly popis prostoru
 //   `units`         -- místnosti prostoru (ložnice, koupelny), každá je v detailu vlastní sekce s fotkami;
 //                      `hasDescription` říká, že má pod nadpisem text (lůžka) v lsi `units.<code>.description`
 //   `slug`          -- adresa detailu v každém jazyce webu (/ubytovani/predsin, /en/accommodation/hall),
@@ -57,9 +58,8 @@ export default [
     // (náhled na kartě, filtr v galerii) se skládají z fotek jednotek, viz tools/space-photos.js.
     // Devět pevných lůžek (3 × manželská + 3 jednolůžka); přistýlka 140 × 200 cm se počítá zvlášť
     // (caio.config.js `app.property.capacity.extraBeds`), protože je jen na vyžádání.
-    // 1. ložnice zatím nemá fotku (2026-11-18) -- vykreslí se placeholder.
     units: [
-      { code: "manzelska1", order: 10, hasDescription: true, galleryCodes: [] },
+      { code: "manzelska1", order: 10, hasDescription: true, galleryCodes: ["smallBedroom", "smallBedroomWindow"] },
       { code: "manzelska2", order: 20, hasDescription: true, galleryCodes: ["atticBedroom"] },
       {
         code: "petiluzkova",
@@ -86,7 +86,7 @@ export default [
     slug: { cs: "deti", en: "kids", de: "kinder", pl: "dzieci", sk: "deti" },
     order: 50,
     icon: "uugdsstencil-user-kid",
-    galleryCodes: [],
+    galleryCodes: ["playroom"],
     amenityCodes: ["babies"],
     placeholderTone: "sand",
     units: [],
@@ -96,7 +96,7 @@ export default [
     slug: { cs: "dvorek", en: "yard", de: "hof", pl: "podworko", sk: "dvor" },
     order: 60,
     icon: "uugdsstencil-weather-fire",
-    galleryCodes: ["exterior", "facade", "entrance", "frontDoor", "granary", "firePit"],
+    galleryCodes: ["exterior", "facade", "entrance", "frontDoor", "granary", "granaryFront", "granarySeating", "granaryInterior", "granaryDresser", "granaryTable", "granaryChest", "firePit"],
     amenityCodes: ["granary", "fire"],
     placeholderTone: "forest",
     units: [],
