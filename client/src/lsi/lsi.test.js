@@ -49,3 +49,14 @@ for (const lang of Object.keys(LSI).filter((lang) => lang !== "cs")) {
     }
   });
 }
+
+// The house is always "roubenka" (sk "zrub"), never "chalupa" -- owner's style rule (2026-10-22,
+// broken again 2026-12-07 in the TV FAQ). "e-chalupy" is a portal name and stays.
+test("cs and sk texts say roubenka/zrub, never chalupa", () => {
+  for (const lang of ["cs", "sk"]) {
+    const hits = Object.entries(flattenLsi(LSI[lang]))
+      .filter(([, text]) => /chalup/i.test(String(text).replace(/e-chalupy/gi, "")))
+      .map(([key]) => key);
+    assert.deepEqual(hits, [], `${lang}: "chalupa" in ${hits.join(", ")}`);
+  }
+});
