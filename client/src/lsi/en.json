@@ -222,6 +222,7 @@
     "notes": {
       "included": "Bed linen and towels are always included.",
       "summerWeekOnly": "In July and August we only rent for a full week (7 nights).",
+      "holidayMinNights": "Over Christmas, New Year's Eve and Easter we rent for a minimum of 3 nights.",
       "otherStays": "For other dates, the booking form calculates the price as soon as you select your days."
     }
   },
@@ -369,6 +370,8 @@
     },
     "stayPrice": "Price for the stay",
     "christmasMinNights": "Over Christmas we rent the cottage for a minimum of 3 nights. Please extend your stay.",
+    "silvesterMinNights": "Over New Year's Eve we rent the cottage for a minimum of 3 nights. Please extend your stay.",
+    "easterMinNights": "Over Easter we rent the cottage for a minimum of 3 nights. Please extend your stay.",
     "summerWeekOnly": "In July and August we only rent the cottage for a full week (7 nights). Please adjust your dates.",
     "confirmationHeading": "We've received your enquiry",
     "confirmationInfo": "Your dates are not firmly confirmed yet. We'll get back to you within 24 hours to confirm availability and the exact price. We've also sent a confirmation of your enquiry to your email.",
@@ -488,6 +491,14 @@
     "caio-propertyman/stay/christmasMinNights": {
       "message": "Over Christmas we let the cottage for at least 3 nights.",
       "caio-propertyman/stay/christmasMinNights": "At least 3 nights over Christmas."
+    },
+    "caio-propertyman/stay/silvesterMinNights": {
+      "message": "Over New Year's Eve we let the cottage for at least 3 nights.",
+      "caio-propertyman/stay/silvesterMinNights": "At least 3 nights over New Year's Eve."
+    },
+    "caio-propertyman/stay/easterMinNights": {
+      "message": "Over Easter we let the cottage for at least 3 nights.",
+      "caio-propertyman/stay/easterMinNights": "At least 3 nights over Easter."
     },
     "caio-propertyman/stay/summerWeekOnly": {
       "message": "In July and August we only let the cottage for a full week (7 nights).",

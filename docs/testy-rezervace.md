@@ -180,7 +180,7 @@ Mimo ruční test zůstávají:
 **Platí pro běh 25. 11. 2026 (středa).** Plán plateb i storno se počítají od dnešního dne, takže
 jiný den vyjdou jiné splatnosti a jinde mohou padnout hranice. Pak termíny posunout tak, aby
 platily stejné intervaly (R2 do 14 dní, R4 31–60 dní, R5 61+ dní, R1 a R3 19+ dní) a mimo
-Vánoce, Silvestr, léto a obsazené termíny. **Před dalším během (nová videa) se tabulka přepočítá
+Vánoce, Silvestr, Velikonoce, léto a obsazené termíny. **Před dalším během (nová videa) se tabulka přepočítá
 na den běhu.** Simulované splatnosti v krocích („včera“, „za 2 dny“) a „Příjezd za N dní“
 v dlaždicích se počítají od dne běhu.
 

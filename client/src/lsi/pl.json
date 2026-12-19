@@ -222,6 +222,7 @@
     "notes": {
       "included": "Pościel i ręczniki są zawsze wliczone w cenę.",
       "summerWeekOnly": "W lipcu i sierpniu wynajmujemy dom tylko na cały tydzień (7 nocy).",
+      "holidayMinNights": "W okresie świąt Bożego Narodzenia, Sylwestra i Wielkanocy wynajmujemy dom na co najmniej 3 noce.",
       "otherStays": "Cenę za inny termin formularz rezerwacyjny obliczy od razu po wybraniu dni."
     }
   },
@@ -369,6 +370,8 @@
     },
     "stayPrice": "Cena za pobyt",
     "christmasMinNights": "W okresie świąt Bożego Narodzenia wynajmujemy dom na co najmniej 3 noce. Prosimy wydłużyć pobyt.",
+    "silvesterMinNights": "Na Sylwestra wynajmujemy dom na co najmniej 3 noce. Prosimy wydłużyć pobyt.",
+    "easterMinNights": "W okresie Wielkanocy wynajmujemy dom na co najmniej 3 noce. Prosimy wydłużyć pobyt.",
     "summerWeekOnly": "W lipcu i sierpniu wynajmujemy dom tylko na cały tydzień (7 nocy). Prosimy zmienić termin.",
     "confirmationHeading": "Otrzymaliśmy Państwa zapytanie",
     "confirmationInfo": "Termin nie jest jeszcze wiążąco potwierdzony. W ciągu 24 godzin odezwiemy się z potwierdzeniem dostępności i dokładną ceną. Potwierdzenie zapytania wysłaliśmy także na Państwa adres e-mail.",
@@ -488,6 +491,14 @@
     "caio-propertyman/stay/christmasMinNights": {
       "message": "W okresie świątecznym wynajmujemy dom na co najmniej 3 noce.",
       "caio-propertyman/stay/christmasMinNights": "W okresie świątecznym co najmniej 3 noce."
+    },
+    "caio-propertyman/stay/silvesterMinNights": {
+      "message": "Na Sylwestra wynajmujemy dom na co najmniej 3 noce.",
+      "caio-propertyman/stay/silvesterMinNights": "Na Sylwestra co najmniej 3 noce."
+    },
+    "caio-propertyman/stay/easterMinNights": {
+      "message": "W okresie Wielkanocy wynajmujemy dom na co najmniej 3 noce.",
+      "caio-propertyman/stay/easterMinNights": "W okresie Wielkanocy co najmniej 3 noce."
     },
     "caio-propertyman/stay/summerWeekOnly": {
       "message": "W lipcu i sierpniu wynajmujemy dom tylko na pełny tydzień (7 nocy).",

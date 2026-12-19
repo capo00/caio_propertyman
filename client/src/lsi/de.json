@@ -222,6 +222,7 @@
     "notes": {
       "included": "Bettwäsche und Handtücher sind immer im Preis inbegriffen.",
       "summerWeekOnly": "Im Juli und August vermieten wir nur wochenweise (7 Nächte).",
+      "holidayMinNights": "Über Weihnachten, Silvester und Ostern vermieten wir für mindestens 3 Nächte.",
       "otherStays": "Den Preis für einen anderen Zeitraum berechnet das Buchungsformular, sobald Sie die Tage ausgewählt haben."
     }
   },
@@ -369,6 +370,8 @@
     },
     "stayPrice": "Preis für den Aufenthalt",
     "christmasMinNights": "Über Weihnachten vermieten wir das Blockhaus für mindestens 3 Nächte. Bitte verlängern Sie den Zeitraum Ihres Aufenthalts.",
+    "silvesterMinNights": "Über Silvester vermieten wir das Blockhaus für mindestens 3 Nächte. Bitte verlängern Sie den Zeitraum Ihres Aufenthalts.",
+    "easterMinNights": "Über Ostern vermieten wir das Blockhaus für mindestens 3 Nächte. Bitte verlängern Sie den Zeitraum Ihres Aufenthalts.",
     "summerWeekOnly": "Im Juli und August vermieten wir das Blockhaus nur wochenweise (7 Nächte). Bitte passen Sie den Zeitraum an.",
     "confirmationHeading": "Wir haben Ihre Anfrage erhalten",
     "confirmationInfo": "Der Termin ist noch nicht verbindlich bestätigt. Innerhalb von 24 Stunden melden wir uns mit der Bestätigung der Verfügbarkeit und dem genauen Preis. Eine Bestätigung Ihrer Anfrage haben wir auch an Ihre E-Mail-Adresse gesendet.",
@@ -488,6 +491,14 @@
     "caio-propertyman/stay/christmasMinNights": {
       "message": "Über Weihnachten vermieten wir das Haus für mindestens 3 Nächte.",
       "caio-propertyman/stay/christmasMinNights": "Über Weihnachten mindestens 3 Nächte."
+    },
+    "caio-propertyman/stay/silvesterMinNights": {
+      "message": "Über Silvester vermieten wir das Blockhaus für mindestens 3 Nächte.",
+      "caio-propertyman/stay/silvesterMinNights": "Über Silvester mindestens 3 Nächte."
+    },
+    "caio-propertyman/stay/easterMinNights": {
+      "message": "Über Ostern vermieten wir das Blockhaus für mindestens 3 Nächte.",
+      "caio-propertyman/stay/easterMinNights": "Über Ostern mindestens 3 Nächte."
     },
     "caio-propertyman/stay/summerWeekOnly": {
       "message": "Im Juli und August vermieten wir das Haus nur wochenweise (7 Nächte).",

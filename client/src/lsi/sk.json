@@ -222,6 +222,7 @@
     "notes": {
       "included": "Posteľná bielizeň a uteráky sú vždy v cene.",
       "summerWeekOnly": "V júli a auguste prenajímame len na celý týždeň (7 nocí).",
+      "holidayMinNights": "Cez Vianoce, Silvester a Veľkú noc prenajímame najmenej na 3 noci.",
       "otherStays": "Cenu pre iný termín vypočíta rezervačný formulár hneď po výbere dní."
     }
   },
@@ -369,6 +370,8 @@
     },
     "stayPrice": "Cena za pobyt",
     "christmasMinNights": "Cez Vianoce prenajímame zrub najmenej na 3 noci. Predĺžte, prosím, termín pobytu.",
+    "silvesterMinNights": "Cez Silvester prenajímame zrub najmenej na 3 noci. Predĺžte, prosím, termín pobytu.",
+    "easterMinNights": "Cez Veľkú noc prenajímame zrub najmenej na 3 noci. Predĺžte, prosím, termín pobytu.",
     "summerWeekOnly": "V júli a auguste prenajímame zrub len na celý týždeň (7 nocí). Upravte, prosím, termín.",
     "confirmationHeading": "Dopyt sme prijali",
     "confirmationInfo": "Termín zatiaľ nie je záväzne potvrdený. Ozveme sa vám do 24 hodín s potvrdením dostupnosti a presnou cenou. Potvrdenie dopytu sme poslali aj na váš e-mail.",
@@ -488,6 +491,14 @@
     "caio-propertyman/stay/christmasMinNights": {
       "message": "Cez Vianoce prenajímame zrub najmenej na 3 noci.",
       "caio-propertyman/stay/christmasMinNights": "Cez Vianoce najmenej 3 noci."
+    },
+    "caio-propertyman/stay/silvesterMinNights": {
+      "message": "Cez Silvester prenajímame zrub najmenej na 3 noci.",
+      "caio-propertyman/stay/silvesterMinNights": "Cez Silvester najmenej 3 noci."
+    },
+    "caio-propertyman/stay/easterMinNights": {
+      "message": "Cez Veľkú noc prenajímame zrub najmenej na 3 noci.",
+      "caio-propertyman/stay/easterMinNights": "Cez Veľkú noc najmenej 3 noci."
     },
     "caio-propertyman/stay/summerWeekOnly": {
       "message": "V júli a auguste prenajímame zrub len na celý týždeň (7 nocí).",

@@ -3,8 +3,8 @@ import { addDays, toUtcDate } from "./dates.js";
 
 const { pricing } = serverConfig.app;
 
-// Svátky pro ceník: pevné dny ze server.config.js `pricing.holidays` ("MM-DD") a k nim Velký pátek
-// a Velikonoční pondělí, které se každý rok posouvají.
+// Svátky pro ceník: pevné dny ze server.config.js `pricing.holidays` ("MM-DD"). Velikonoce se každý
+// rok posouvají a mají vlastní přirážku (`pricing.easter`), proto je zvlášť `isEasterDay`.
 
 /** Velikonoční neděle (gregoriánský kalendář, anonymní algoritmus Meeus/Jones/Butcher). */
 export function easterSunday(year) {
@@ -27,11 +27,13 @@ export function easterSunday(year) {
 
 /** Je ISO datum svátek? */
 export function isHoliday(iso) {
-  if (pricing.holidays.includes(iso.slice(5))) return true;
-  if (!pricing.easterHolidays) return false;
+  return pricing.holidays.includes(iso.slice(5));
+}
 
+/** Připadá na den velikonoční noc (Velký pátek až Velikonoční pondělí, `pricing.easter.nightsOnto`)? */
+export function isEasterDay(iso) {
   const sunday = easterSunday(Number(iso.slice(0, 4)));
-  return iso === addDays(sunday, -2) || iso === addDays(sunday, 1);
+  return pricing.easter.nightsOnto.some((offset) => iso === addDays(sunday, offset));
 }
 
 /** Sobota nebo neděle. Přes UTC, ať den v týdnu nezávisí na časové zóně serveru. */

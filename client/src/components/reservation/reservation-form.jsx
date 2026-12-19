@@ -25,6 +25,8 @@ const MAX_GUESTS = Config.property.capacity.beds + Config.property.capacity.extr
 // Error code from services/stay-rules.js → message key in the `form` LSI.
 const STAY_PROBLEMS = {
   "caio-propertyman/stay/christmasMinNights": "christmasMinNights",
+  "caio-propertyman/stay/silvesterMinNights": "silvesterMinNights",
+  "caio-propertyman/stay/easterMinNights": "easterMinNights",
   "caio-propertyman/stay/summerWeekOnly": "summerWeekOnly",
 };
 
@@ -150,7 +152,7 @@ const ReservationForm = createVisualComponent({
         .then((dtoOut) => !cancelled && setPrice(dtoOut))
         // Other errors are swallowed here on purpose: it is only a price preview. The real validation
         // is done by the server on submit, and there the error is shown at the specific field. Dates
-        // that are not for sale (short Christmas stays, summer other than by the week) are the exception --
+        // that are not for sale (short holiday stays, summer other than by the week) are the exception --
         // otherwise the guest would not know why the price did not show up.
         .catch((err) => {
           if (cancelled) return;

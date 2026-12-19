@@ -1,6 +1,7 @@
 import { Error as AppError, Validator } from "caio-server";
 import serverConfig from "../server.config.js";
 import { nightsBetween } from "./dates.js";
+import { isEasterDay } from "./holidays.js";
 import { nightDays, stayKind } from "./price.js";
 import { isSummerStay } from "./season.js";
 
@@ -28,9 +29,20 @@ export function assertStayRules(dateFrom, dateTo) {
   const nights = nightsBetween(dateFrom, dateTo);
   const days = nightDays(dateFrom, nights);
 
-  const { christmas } = serverConfig.app.pricing;
+  const { christmas, silvester, easter } = serverConfig.app.pricing;
   if (stayKind(days) === "christmas" && nights < christmas.minNights) {
     throw stayError("christmasMinNights", `Over Christmas the minimum stay is ${christmas.minNights} nights.`);
+  }
+
+  // By the night, not by `stayKind`: a stay over Christmas and New Year's Eve is priced as Christmas,
+  // but it must keep the New Year's Eve minimum too.
+  if (days.some((day) => silvester.nightsOnto.includes(day.slice(5))) && nights < silvester.minNights) {
+    throw stayError("silvesterMinNights", `Over New Year's Eve the minimum stay is ${silvester.minNights} nights.`);
+  }
+
+  // One Easter night is enough -- also a stay that only begins on Sunday or ends on Good Friday morning.
+  if (days.some(isEasterDay) && nights < easter.minNights) {
+    throw stayError("easterMinNights", `Over Easter the minimum stay is ${easter.minNights} nights.`);
   }
 
   // One night in the season is enough -- a stay across 1 July or across the end of August must be a week too.

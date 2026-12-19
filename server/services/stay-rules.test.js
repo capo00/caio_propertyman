@@ -8,7 +8,7 @@ const failsWith = (code) => (e) =>
   e.code === `caio-propertyman/stay/${code}` &&
   e.paramMap?.invalidValueKeyMap?.["$.dateTo"]?.[`caio-propertyman/stay/${code}`] != null;
 
-test("outside summer and Christmas any stay passes", () => {
+test("outside summer, Christmas, New Year's Eve and Easter any stay passes", () => {
   assert.doesNotThrow(() => assertStayRules("2026-11-06", "2026-11-08"));
   assert.doesNotThrow(() => assertStayRules("2026-11-02", "2026-11-12"));
 });
@@ -16,6 +16,27 @@ test("outside summer and Christmas any stay passes", () => {
 test("Christmas at least 3 nights", () => {
   assert.throws(() => assertStayRules("2026-12-23", "2026-12-25"), failsWith("christmasMinNights"));
   assert.doesNotThrow(() => assertStayRules("2026-12-23", "2026-12-26"));
+});
+
+test("New Year's Eve at least 3 nights, by the night onto 1 January", () => {
+  assert.throws(() => assertStayRules("2026-12-31", "2027-01-02"), failsWith("silvesterMinNights"));
+  assert.throws(() => assertStayRules("2026-12-30", "2027-01-01"), failsWith("silvesterMinNights"));
+  assert.doesNotThrow(() => assertStayRules("2026-12-30", "2027-01-02"));
+  // a stay ending on the morning of 31 December has no New Year's Eve night
+  assert.doesNotThrow(() => assertStayRules("2026-12-29", "2026-12-31"));
+  // and from 1 January on it is an ordinary stay again
+  assert.doesNotThrow(() => assertStayRules("2027-01-01", "2027-01-03"));
+});
+
+test("Easter at least 3 nights, one Easter night is enough", () => {
+  // 2027: Good Friday 26 March, Easter Monday 29 March; Easter nights are those onto Fri–Mon
+  assert.doesNotThrow(() => assertStayRules("2027-03-26", "2027-03-29"));
+  assert.throws(() => assertStayRules("2027-03-26", "2027-03-28"), failsWith("easterMinNights"));
+  assert.throws(() => assertStayRules("2027-03-24", "2027-03-26"), failsWith("easterMinNights")); // night onto Fri
+  assert.throws(() => assertStayRules("2027-03-28", "2027-03-30"), failsWith("easterMinNights")); // night onto Mon
+  // just outside Easter: nights onto Wed–Thu, and onto Tue–Wed
+  assert.doesNotThrow(() => assertStayRules("2027-03-23", "2027-03-25"));
+  assert.doesNotThrow(() => assertStayRules("2027-03-29", "2027-03-31"));
 });
 
 test("July and August exactly 7 nights only", () => {

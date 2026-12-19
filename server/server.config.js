@@ -64,7 +64,8 @@ export default {
       // Calculation (services/price.js):
       //
       //   night i (1..N):  the first two nights `firstNights`, each further one `nextNight`
-      //   a night "onto" day D (D = the day of the morning departure) is a holiday night if D is a holiday,
+      //   a night "onto" day D (D = the day of the morning departure) is an Easter night if D is Good Friday,
+      //   Holy Saturday, Easter Sunday or Easter Monday (`easter`), a holiday night if D is a holiday,
       //   and a weekend night if D is Saturday or Sunday -- weekend though ONLY for a stay of up to
       //   `weekendSurchargeMaxNights` nights; a longer stay has the weekend at the regular price, a holiday not.
       //   Exception: a stay in the summer season (`stay.summerWeekOnly`) has no holiday surcharge -- all
@@ -72,7 +73,8 @@ export default {
       //
       //   New Year's Eve term:  sum of nights × silvester
       //   Christmas term:       sum of nights × christmas  (even if it is also a New Year's Eve term)
-      //   otherwise:            each weekend/holiday night × holiday, the others × 1
+      //   otherwise:            each Easter night × easter (whatever the length of the stay),
+      //                         each further weekend/holiday night × holiday, the others × 1
       //
       //   price = (subtotal + cleaning) rounded UP to roundTo
       //
@@ -83,19 +85,24 @@ export default {
       nextNight: 3700,
       cleaning: 1500,
       roundTo: 500,
-      surchargePercent: { holiday: 120, christmas: 180, silvester: 200 },
+      surchargePercent: { holiday: 120, easter: 150, christmas: 180, silvester: 200 },
       weekendSurchargeMaxNights: 5,
 
       // Christmas term: contains nights ONTO all of these days (i.e. the nights 23→24 and 24→25 Dec).
       // A stay shorter than `minNights` is not sold over Christmas.
       christmas: { nightsOnto: ["12-24", "12-25"], minNights: 3 },
-      // New Year's Eve term: contains the night onto 1 Jan (31 Dec→1 Jan).
-      silvester: { nightsOnto: ["01-01"] },
+      // New Year's Eve term: contains the night onto 1 Jan (31 Dec→1 Jan). Not sold for fewer than
+      // `minNights` nights (owner 2026-12-20).
+      silvester: { nightsOnto: ["01-01"], minNights: 3 },
+      // Easter (owner 2026-12-20): the nights ONTO Good Friday, Holy Saturday, Easter Sunday and Easter
+      // Monday (Thu→Fri to Sun→Mon) -- days as offsets from Easter Sunday, computed every year by
+      // services/holidays.js. Only these nights are at `surchargePercent.easter`, the rest of the stay
+      // by the ordinary rules. A stay with at least one of them has at least `minNights` nights.
+      easter: { nightsOnto: [-2, -1, 0, 1], minNights: 3 },
 
-      // Holidays as "MM-DD", valid every year. Good Friday and Easter Monday move,
-      // those are computed by services/holidays.js. Further days can simply be added here.
+      // Holidays as "MM-DD", valid every year. Further days can simply be added here. Good Friday and
+      // Easter Monday are not here: they move, and their nights are Easter nights (`easter`).
       holidays: ["01-01", "05-01", "05-08", "07-05", "07-06", "09-28", "10-28", "11-17", "12-24", "12-25", "12-26"],
-      easterHolidays: true,
     },
   },
 };

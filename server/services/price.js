@@ -1,7 +1,7 @@
 import { Error as AppError, AppConfig } from "caio-server";
 import serverConfig from "../server.config.js";
 import { addDays, nightsBetween } from "./dates.js";
-import { isHoliday, isWeekend } from "./holidays.js";
+import { isEasterDay, isHoliday, isWeekend } from "./holidays.js";
 import { isSummerStay } from "./season.js";
 
 const { pricing } = serverConfig.app;
@@ -79,7 +79,7 @@ export function calculatePrice(dateFrom, dateTo) {
   const days = nightDays(dateFrom, nights);
   const kind = stayKind(days);
 
-  // Date restrictions (Christmas at least 3 nights, summer only by the week) are guarded by
+  // Date restrictions (Christmas, New Year's Eve and Easter at least 3 nights, summer only by the week) are guarded by
   // stay-rules.js for the public reservation. Here the price of anything is calculated -- even of
   // dates the owner enters by hand.
 
@@ -89,11 +89,13 @@ export function calculatePrice(dateFrom, dateTo) {
   const weekendSurcharged = nights <= weekendSurchargeMaxNights;
   const holidaySurcharged = !isSummerStay(days);
   const isSurcharged = (day) => (holidaySurcharged && isHoliday(day)) || (weekendSurcharged && isWeekend(day));
+  // Easter nights have their own surcharge, only those nights and regardless of the stay length.
+  const standardPercent = (day) => {
+    if (isEasterDay(day)) return surchargePercent.easter;
+    return isSurcharged(day) ? surchargePercent.holiday : 100;
+  };
 
-  const percents =
-    kind === "standard"
-      ? days.map((day) => (isSurcharged(day) ? surchargePercent.holiday : 100))
-      : days.map(() => surchargePercent[kind]);
+  const percents = kind === "standard" ? days.map(standardPercent) : days.map(() => surchargePercent[kind]);
 
   return {
     nights,

@@ -681,7 +681,15 @@ Formát je stejný jako `caio-devkit/docs/decisions.md`.
   - **Vánoce** = pobyt obsahuje noci na 24. i 25. 12. (příjezd ≤ 23. 12., odjezd ≥ 25. 12.):
     celý pobyt za 180 %, nejméně 3 noci (kratší veřejná rezervace neprojde,
     `caio-propertyman/stay/christmasMinNights`). **Silvestr** = noc na 1. 1.: celý pobyt
-    za 200 %. Obojí v jednom pobytu → celé za vánoční násobitel (jedni hosté, žádný meziúklid).
+    za 200 %, od 2026-12-20 (majitel) také nejméně 3 noci (`caio-propertyman/stay/silvesterMinNights`;
+    hlídá se podle noci, takže i pobyt přes Vánoce a Silvestr). Obojí v jednom pobytu → celé za vánoční násobitel (jedni hosté, žádný meziúklid).
+  - **Velikonoce** (majitel, 2026-12-20): velikonoční jsou noci **na** Velký pátek, Bílou
+    sobotu, Velikonoční neděli a Velikonoční pondělí (čt→pá až ne→po, `pricing.easter`, dny se
+    každý rok dopočítají od Velikonoční neděle). **Jen tyto noci** jsou za 150 %, bez ohledu
+    na délku pobytu; zbytek pobytu podle běžných pravidel (na rozdíl od Vánoc a Silvestra, kde
+    násobitel platí na celý pobyt). Pobyt s aspoň jednou velikonoční nocí má nejméně 3 noci
+    (`caio-propertyman/stay/easterMinNights`). Pá–po 2027 stojí 18 500 Kč (dřív 15 500 Kč
+    se svátkovou přirážkou 120 %).
   - Úklid se přičte a **celek** se zaokrouhlí nahoru na 500 Kč. Násobitele jsou v procentech
     a počítá se v celých číslech — v plovoucí čárce by zaokrouhlení nahoru mohlo přidat 500 Kč.
   - **Host vidí jen jednu výslednou cenu za pobyt.** Žádný rozpad na noci ani zmínka
@@ -698,7 +706,7 @@ Formát je stejný jako `caio-devkit/docs/decisions.md`.
     v sezóně, tedy i pro týden přes hranici sezóny a pro kratší pobyt zapsaný ručně
     v adminu. Víkendová přirážka u krátkého pobytu zůstává. Sezónu určuje
     `server/services/season.js` pro cenu i pro pravidlo týdne.
-  - Omezení termínů (Vánoce, léto) hlídá `server/services/stay-rules.js` jen u **veřejné**
+  - Omezení termínů (Vánoce, Silvestr, Velikonoce, léto) hlídá `server/services/stay-rules.js` jen u **veřejné**
     rezervace (`price/calculate`, `reservation/create`). Výpočet ceny sám nic neodmítá —
     vlastník v adminu může zapsat i termín, který web neprodává.
   - Referenční sazby pro Booking.com (placeholder na starém modelu) jsou ze `config.js`

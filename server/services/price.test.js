@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calculatePrice, listPrices } from "./price.js";
-import { easterSunday, isHoliday } from "./holidays.js";
+import { easterSunday, isEasterDay } from "./holidays.js";
 
 // Očekávané částky jsou spočtené ručně podle zadání majitele (2026-10-12), ne opsané
 // z výstupu funkce. Noc patří dni, na který připadá (ráno se odjíždí).
@@ -57,18 +57,53 @@ test("svátek ve všední den: noc na svátek za 120 %", () => {
   assert.equal(price("2026-11-17", "2026-11-19"), 9500);
 });
 
-test("Velikonoce: Velký pátek a Velikonoční pondělí jsou svátky", () => {
+test("Velikonoce: dny od Velkého pátku do Velikonočního pondělí", () => {
   assert.equal(easterSunday(2024), "2024-03-31");
   assert.equal(easterSunday(2025), "2025-04-20");
   assert.equal(easterSunday(2026), "2026-04-05");
   assert.equal(easterSunday(2027), "2027-03-28");
 
-  assert.ok(isHoliday("2027-03-26")); // Velký pátek
-  assert.ok(isHoliday("2027-03-29")); // Velikonoční pondělí
-  assert.ok(!isHoliday("2027-03-30"));
+  assert.ok(!isEasterDay("2027-03-25")); // Zelený čtvrtek
+  assert.ok(isEasterDay("2027-03-26")); // Velký pátek
+  assert.ok(isEasterDay("2027-03-27"));
+  assert.ok(isEasterDay("2027-03-28"));
+  assert.ok(isEasterDay("2027-03-29")); // Velikonoční pondělí
+  assert.ok(!isEasterDay("2027-03-30"));
+});
 
-  // st–pá 2027: noc na čtvrtek 3800 + noc na Velký pátek 3800 × 1,2 → 10 000
-  assert.equal(price("2027-03-24", "2027-03-26"), 10000);
+// Velikonoce 2027: Velký pátek 26. 3., Velikonoční pondělí 29. 3. Velikonoční jsou noci NA pátek
+// až pondělí (čt→pá … ne→po), jen ty za 150 %, zbytek pobytu podle běžných pravidel (majitel 2026-12-20).
+test("Velikonoce: noci na pátek až pondělí za 150 %", () => {
+  // pá–po: (3800 + 3800 + 3700) × 1,5 + 1500 = 18 450 → 18 500
+  assert.equal(price("2027-03-26", "2027-03-29"), 18500);
+  // čt–po: (7600 + 7400) × 1,5 + 1500 = 24 000
+  assert.equal(price("2027-03-25", "2027-03-29"), 24000);
+  // st–po: noc na čtvrtek všední 3800, na pátek 3800 × 1,5, na so–po 3 × 3700 × 1,5
+  // = 3800 + 5700 + 16 650 + 1500 = 27 650 → 28 000
+  assert.equal(price("2027-03-24", "2027-03-29"), 28000);
+  // jiný rok: Velký pátek 3. 4. 2026
+  assert.equal(price("2026-04-03", "2026-04-06"), 18500);
+  assert.equal(calculatePrice("2027-03-26", "2027-03-29").kind, "standard");
+});
+
+test("Velikonoce v delším pobytu: přirážka zůstává jen na velikonočních nocích", () => {
+  // pá–pá (7 nocí): noci na so, ne, po za 150 %, zbytek běžně (víkend u 7 nocí bez přirážky)
+  // = 3800 × 1,5 × 2 + 3700 × 1,5 + 4 × 3700 + 1500 = 11 400 + 5550 + 14 800 + 1500 = 33 250 → 33 500
+  assert.equal(price("2027-03-26", "2027-04-02"), 33500);
+  // ne–st: noc na pondělí 3800 × 1,5, na út 3800, na st 3700 = 13 200 + 1500 = 14 700 → 15 000
+  assert.equal(price("2027-03-28", "2027-03-31"), 15000);
+});
+
+test("Velikonoce na 2 noci mají cenu (zapíše je jen vlastník, web je odmítne -- stay-rules)", () => {
+  // st–pá: noc na čtvrtek 3800 + noc na Velký pátek 3800 × 1,5 = 9500 + 1500 = 11 000
+  assert.equal(price("2027-03-24", "2027-03-26"), 11000);
+  // pá–ne: 7600 × 1,5 + 1500 = 12 900 → 13 000
+  assert.equal(price("2027-03-26", "2027-03-28"), 13000);
+});
+
+test("noc z Velikonočního pondělí je mimo Velikonoce", () => {
+  // po–st: noci na út a st, obě všední
+  assert.equal(price("2027-03-29", "2027-03-31"), 9500);
 });
 
 test("Vánoce: noci na 24. a 25. 12. → celý pobyt za 180 %", () => {
@@ -97,7 +132,7 @@ test("termín jen s částí Vánoc není vánoční, svátky se počítají po 
 });
 
 test("Silvestr: noc na 1. 1. → celý pobyt za 200 %", () => {
-  assert.equal(price("2026-12-31", "2027-01-02"), 17000); // 2 noci
+  assert.equal(price("2026-12-31", "2027-01-02"), 17000); // 2 noci -- cenu mají, web je odmítne (stay-rules)
   assert.equal(price("2026-12-30", "2027-01-02"), 24500); // 3 noci
   assert.equal(price("2026-12-27", "2027-01-03"), 54000); // 7 nocí
   assert.equal(calculatePrice("2026-12-31", "2027-01-02").kind, "silvester");
