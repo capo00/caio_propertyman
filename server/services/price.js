@@ -2,7 +2,7 @@ import { Error as AppError, AppConfig } from "caio-server";
 import serverConfig from "../server.config.js";
 import { addDays, nightsBetween } from "./dates.js";
 import { isEasterDay, isHoliday, isWeekend } from "./holidays.js";
-import { isSummerStay } from "./season.js";
+import { isSummerDay, isSummerStay } from "./season.js";
 
 const { pricing } = serverConfig.app;
 
@@ -10,7 +10,8 @@ const { pricing } = serverConfig.app;
 // function is used by price/calculate and reservation/create, so they cannot diverge (design-v1.md § 6).
 //
 // Rules and numbers are in server.config.js `pricing` (the formula is there too). The guest only gets the
-// final price for the stay; the breakdown into nights and cleaning is deliberately not returned.
+// final price for the stay; the breakdown into nights and cleaning is deliberately not returned to the
+// guest -- only the owner gets it (`price/breakdown`, `price/rules`, both behind sign-in).
 
 const CODE = "caio-propertyman/price";
 
@@ -74,6 +75,60 @@ export function stayKind(days) {
 export function calculatePrice(dateFrom, dateTo) {
   assertPricingApproved();
 
+  const { nights, kind, nightList, totalPrice } = computeStay(dateFrom, dateTo);
+
+  return {
+    nights,
+    kind,
+    totalPrice,
+    // While pricing is not approved, let it show in the response too -- the frontend can then
+    // mark the price as indicative.
+    provisional: !pricing.approved,
+  };
+}
+
+/**
+ * The same calculation as `calculatePrice`, night by night -- ONLY for the admin (`price/breakdown`);
+ * the guest never sees the breakdown.
+ */
+export function breakdownPrice(dateFrom, dateTo) {
+  assertPricingApproved();
+
+  const { nights, kind, nightList, totalPrice } = computeStay(dateFrom, dateTo);
+  const { cleaning } = pricing;
+  // Summed in hellers: a price like 3 701 × 1,15 must not leave floating point dust in the sum.
+  const subtotal = nightList.reduce((sum, night) => sum + Math.round(night.price * 100), cleaning * 100) / 100;
+  return { nights, kind, nightList, cleaning, subtotal, rounding: Math.round((totalPrice - subtotal) * 100) / 100, totalPrice };
+}
+
+/** Numbers and dates of the pricing rules for the admin's Price list screen (`price/rules`). */
+export function priceRules() {
+  assertPricingApproved();
+
+  const { firstNights, nextNight, cleaning, roundTo, surchargePercent, weekendSurchargeMaxNights } = pricing;
+  const { christmas, silvester, easter, holidays } = pricing;
+  const { summerWeekOnly, maxNights } = serverConfig.app.stay;
+  return {
+    firstNights,
+    nextNight,
+    cleaning,
+    roundTo,
+    surchargePercent,
+    weekendSurchargeMaxNights,
+    christmas,
+    silvester,
+    easter,
+    // Only days that can actually get the holiday rate: none in the summer season, and a night onto a
+    // New Year's Eve day is always priced as New Year's Eve (or Christmas).
+    holidays: holidays.filter((day) => !isSummerDay(`2000-${day}`) && !silvester.nightsOnto.includes(day)),
+    summerWeekOnly,
+    minNights: AppConfig.app.property.minNights,
+    maxNights,
+  };
+}
+
+/** The calculation itself: what each night costs and why, and the rounded total. */
+function computeStay(dateFrom, dateTo) {
   const { surchargePercent, weekendSurchargeMaxNights } = pricing;
   const nights = nightsBetween(dateFrom, dateTo);
   const days = nightDays(dateFrom, nights);
@@ -88,23 +143,31 @@ export function calculatePrice(dateFrom, dateTo) {
   // weeks more expensive).
   const weekendSurcharged = nights <= weekendSurchargeMaxNights;
   const holidaySurcharged = !isSummerStay(days);
-  const isSurcharged = (day) => (holidaySurcharged && isHoliday(day)) || (weekendSurcharged && isWeekend(day));
-  // Easter nights have their own surcharge, only those nights and regardless of the stay length.
-  const standardPercent = (day) => {
-    if (isEasterDay(day)) return surchargePercent.easter;
-    return isSurcharged(day) ? surchargePercent.holiday : 100;
+  // `reasonList` explains the night to the owner: what raised its price, and also which weekend or
+  // holiday did NOT (`weekendLongStay`, `holidaySummer`).
+  const standardNight = (day) => {
+    if (isEasterDay(day)) return { percent: surchargePercent.easter, reasonList: ["easter"] };
+    const reasonList = [];
+    let surcharged = false;
+    if (isHoliday(day)) {
+      reasonList.push(holidaySurcharged ? "holiday" : "holidaySummer");
+      surcharged ||= holidaySurcharged;
+    }
+    if (isWeekend(day)) {
+      reasonList.push(weekendSurcharged ? "weekend" : "weekendLongStay");
+      surcharged ||= weekendSurcharged;
+    }
+    return { percent: surcharged ? surchargePercent.holiday : 100, reasonList };
   };
 
-  const percents = kind === "standard" ? days.map(standardPercent) : days.map(() => surchargePercent[kind]);
+  const nightList = days.map((date, index) => {
+    const { percent, reasonList } =
+      kind === "standard" ? standardNight(date) : { percent: surchargePercent[kind], reasonList: [kind] };
+    const base = basePrice(index);
+    return { date, basePrice: base, percent, reasonList, price: (base * percent) / 100 };
+  });
 
-  return {
-    nights,
-    kind,
-    totalPrice: totalFromPercents(percents),
-    // While pricing is not approved, let it show in the response too -- the frontend can then
-    // mark the price as indicative.
-    provisional: !pricing.approved,
-  };
+  return { nights, kind, nightList, totalPrice: totalFromPercents(nightList.map((night) => night.percent)) };
 }
 
 /**

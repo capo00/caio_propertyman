@@ -1,9 +1,9 @@
-import { createVisualComponent, Lsi, useEffect, useLsi, useState } from "uu5g05";
+import { createVisualComponent, Lsi, useEffect, useLsi, useRef, useState } from "uu5g05";
 import Uu5Elements from "uu5g05-elements";
 import Config from "../../../config/config.js";
 import { UiElements } from "caio-ui";
 import importLsi, { lsi, ERROR_LSI } from "../../../lsi/import-lsi.js";
-import { getReservation, previewReservationEmail, transitionReservation } from "../../calls.js";
+import { getReservation, isChangedMeanwhile, previewReservationEmail, revDtoIn, transitionReservation } from "../../calls.js";
 import { CancellationInfo, DueAlert } from "./summary.jsx";
 import EmailPreviewModal from "./email-preview-modal.jsx";
 import { ACTION_META, todayIso, actionIcon, actionLabelCode, dateRange, isFullPayment, DateValue, Price } from "./fields.jsx";
@@ -240,6 +240,9 @@ const TransitionModal = createVisualComponent({
     // The action the modal was opened with is no longer valid (the state was changed by another tab / device).
     // Then nothing is preselected -- otherwise a second click on the same spot would run a different action.
     const [stale, setStale] = useState(false);
+    // After a 409 "changed meanwhile" the fresh reservation is loaded in place: what the user typed
+    // (received amount; price and date are not reset by a reload anyway) stays for the next try.
+    const keepInputsRef = useRef(false);
 
     function applyFresh(data, wanted) {
       setItem(data);
@@ -294,6 +297,9 @@ const TransitionModal = createVisualComponent({
 
     // The received amount defaults to what was asked for -- again whenever another "… received" is picked.
     useEffect(() => {
+      const keep = keepInputsRef.current;
+      keepInputsRef.current = false;
+      if (keep) return;
       if (item && PAID_ACTION_LIST.includes(action)) setPaidAmount(receivedDefault(item, action));
     }, [item, action]);
 
@@ -334,6 +340,8 @@ const TransitionModal = createVisualComponent({
           sendEmail: withEmail,
           ...(withEmail ? { lang, message: message || undefined } : null),
           ...moneyDtoIn(),
+          // The revision the modal shows: changed by someone in between → 409 `revMismatch`, the catch reloads.
+          ...revDtoIn(item),
         });
         const problem = withEmail ? emailProblem(result, action) : null;
         addAlert({
@@ -344,10 +352,15 @@ const TransitionModal = createVisualComponent({
         onDone?.(result);
         onClose?.();
       } catch (e) {
-        addAlert({ message: errorMessage(e), priority: "error" });
+        const changed = isChangedMeanwhile(e);
+        // The modal reloads in place (not "close and reopen" as in a form): its own text for that.
+        addAlert({ message: changed ? transitionLsi.changedMeanwhile : errorMessage(e), priority: "error" });
         // The state may have changed in the meantime (409) -- reload so the modal shows the truth.
         getReservation(id)
-          .then((data) => applyFresh(data, action))
+          .then((data) => {
+            if (changed) keepInputsRef.current = true;
+            applyFresh(data, action);
+          })
           .catch(() => undefined);
       } finally {
         setPending(false);

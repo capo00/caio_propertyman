@@ -29,6 +29,36 @@ export const reservationCalls = entityCalls("reservation", {
 
 export const reviewCalls = entityCalls("review");
 
+/**
+ * `sys: { rev }` načtené položky pro update use case mimo `UiElements.Crud` (ten ho posílá sám):
+ * server zapíše, jen když záznam od načtení nikdo neuložil, jinak 409 `…/revMismatch`
+ * (caio-server `Validator.readSys`). Bez známé revize nic -- update je pak bez kontroly.
+ */
+export function revDtoIn(item) {
+  const rev = item?.sys?.rev;
+  return rev == null ? null : { sys: { rev } };
+}
+
+/**
+ * Uložení odmítnuté kvůli cizí změně mezi načtením a uložením (409 `…/revMismatch`).
+ *
+ * TODO: nahradit `UiElements.isRevMismatch` z caio-ui, až vyjde verze, která ho exportuje
+ * (publikovaná 0.4.15 ho nemá).
+ */
+export function isRevMismatch(error) {
+  const code = error?.code ?? error?.cause?.code;
+  return typeof code === "string" && code.endsWith("/revMismatch");
+}
+
+/**
+ * Záznam se mezi načtením a uložením změnil: `revMismatch` (revize z klienta) i `concurrentChange`
+ * rezervace (zámek na serveru mezi čtením a zápisem). Pro formulář totéž -- data jsou stará.
+ */
+export function isChangedMeanwhile(error) {
+  const code = error?.code ?? error?.cause?.code;
+  return isRevMismatch(error) || (typeof code === "string" && code.endsWith("/concurrentChange"));
+}
+
 export const icalFeedCalls = entityCalls("icalFeed");
 
 /** Detail rezervace včetně historie (`eventList`) a jazyků, ve kterých jde poslat e-mail. */
@@ -81,6 +111,25 @@ export function previewUpdateEmail(dtoIn) {
  */
 export function calculatePrice(dateFrom, dateTo) {
   return Call.cmdGet("price/calculate", { dateFrom, dateTo });
+}
+
+/** Pravidla výpočtu ceny s čísly -- jen admin (obrazovka Ceník). */
+export function getPriceRules() {
+  return Call.cmdGet("price/rules");
+}
+
+/** Cena termínu po nocích, i pro termíny, které web nepřijme (`warningList`) -- jen admin. */
+export function getPriceBreakdown(dateFrom, dateTo) {
+  return Call.cmdGet("price/breakdown", { dateFrom, dateTo });
+}
+
+/** Nastavení pro obrazovku `operatives`; server jim vrací jen `app.private`. */
+export function getSettings() {
+  return Call.cmdGet("sys/settings/adminGet");
+}
+
+export function updateSettings(dtoIn) {
+  return Call.cmdPost("sys/settings/update", dtoIn);
 }
 
 /** Ruční spuštění importu. Bez `code` projede všechny aktivní feedy. */

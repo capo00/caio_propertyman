@@ -15,6 +15,11 @@ import { RELEASED_STATE_LIST } from "./states.js";
 // totožné s chronologickým, takže $lt/$gt nad stringy funguje správně a odpadá časová zóna.
 // `dateTo` je EXKLUZIVNÍ (den odjezdu) -- den odjezdu jedné rezervace je zároveň možný den
 // příjezdu následující.
+/** `$inc` revize pro raw `updateOne` -- stejná pravidla jako `bumpRev` v caio-server `Dao.update`. */
+function revInc(bumpRev) {
+  return bumpRev ? { $inc: { "sys.rev": 1 } } : {};
+}
+
 class ReservationDao extends Dao {
   constructor() {
     super("reservation");
@@ -75,24 +80,37 @@ class ReservationDao extends Dao {
    * stav i stejné `sys.mts`. Dvojklik, dva správci naráz nebo úprava souběžně s přechodem tak
    * nepřepíšou jeden druhého (dvakrát e-mail, dvakrát VS, ztracená cena) -- druhý dostane false.
    *
-   * `Dao.update` podmínku nezná (přepisuje podle id), proto tahle metoda jde na kolekci napřímo.
-   * Zápis události do historie (`pushEvent`) `sys.mts` nemění, takže zámek neruší.
+   * Hlídá okno mezi čtením a zápisem NA SERVERU. Revizi, kterou načetl klient (`sys.rev` z dtoIn),
+   * kontroluje crud proti `current` předem (`assertRev`) -- shoda s `current` plus tahle podmínka
+   * dohromady znamenají, že se záznam od načtení v klientovi nezměnil.
+   *
+   * `Dao.update` umí podmínku jen na `sys.rev`, ne na stav, proto tahle metoda jde na kolekci
+   * napřímo. Revizi zvedá stejně jako `Dao.update` (`$inc sys.rev`); `{ bumpRev: false }` ji nechá
+   * (zápis, který dělá server sám, ne úprava záznamu uživatelem -- otevřený formulář pak nedostane
+   * falešné 409). Zápis události do historie (`pushEvent`) nemění `sys.mts` ani `sys.rev`, takže
+   * zámek neruší.
    */
-  async updateIfCurrent(id, current, set) {
+  async updateIfCurrent(id, current, set, { bumpRev = true } = {}) {
+    // I revize: dva zápisy v téže milisekundě mají stejné `sys.mts`, revize se liší vždy (kromě
+    // `bumpRev: false`, který mění jen pole, na která formulář nesahá). Bez revize = revize 0.
+    const rev = current.sys?.rev ?? 0;
     const result = await this.coll.updateOne(
-      { _id: new ObjectId(id), state: current.state, "sys.mts": current.sys?.mts },
-      { $set: { ...set, "sys.mts": new Date().toISOString() } },
+      { _id: new ObjectId(id), state: current.state, "sys.mts": current.sys?.mts, "sys.rev": rev === 0 ? { $in: [0, null] } : rev },
+      { $set: { ...set, "sys.mts": new Date().toISOString() }, ...revInc(bumpRev) },
     );
     return result.matchedCount === 1;
   }
 
   /**
    * Zapíše pole bez zámku -- pro údaje po odeslání e-mailu (čas připomínky, jazyk, kód ke
-   * schránce): e-mail už odešel, takže ho souběžná změna nesmí zahodit. `sys.mts` se posune,
-   * aby otevřený formulář úpravy nepřepsal novější hodnoty.
+   * schránce): e-mail už odešel, takže ho souběžná změna nesmí zahodit. `sys.mts` se posune vždy;
+   * `sys.rev` jen s `{ bumpRev: true }` -- volající musí říct, jestli jde o úpravu záznamu uživatelem
+   * (pak otevřený formulář dostane 409 `revMismatch`), nebo o evidenci serveru (čas odeslání), která
+   * formulář shazovat nesmí.
    */
-  async updateFields(id, set) {
-    await this.coll.updateOne({ _id: new ObjectId(id) }, { $set: { ...set, "sys.mts": new Date().toISOString() } });
+  async updateFields(id, set, { bumpRev }) {
+    if (typeof bumpRev !== "boolean") throw new Error("updateFields: say { bumpRev: true | false } -- is it the user's edit of the record?");
+    await this.coll.updateOne({ _id: new ObjectId(id) }, { $set: { ...set, "sys.mts": new Date().toISOString() }, ...revInc(bumpRev) });
   }
 
   /**

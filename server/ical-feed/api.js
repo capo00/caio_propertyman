@@ -1,9 +1,10 @@
 import { Validator } from "caio-server";
 import crud from "./crud.js";
 import { syncAll, syncOne } from "../services/ical-import.js";
+import { MANAGER_PROFILE_LIST } from "../../shared/roles.js";
 
 const CODE = "caio-propertyman/icalFeed";
-const ADMIN = ["authorities"];
+const ADMIN = MANAGER_PROFILE_LIST;
 const STATE_LIST = ["active", "inactive"];
 
 // Kód jde do dokumentů rezervací (`icalFeedCode`), do logů i do URL parametru syncu,
@@ -52,7 +53,8 @@ export default {
     auth: ADMIN,
     fn: async ({ dtoIn }) => {
       const id = Validator.readId(dtoIn, CODE);
-      return crud.update({ id, ...readFeed(dtoIn, { partial: true }) });
+      // Optimistický zámek přes `sys.rev`, stejně jako `review/update`.
+      return crud.update({ id, sys: Validator.readSys(dtoIn, CODE), ...readFeed(dtoIn, { partial: true }) });
     },
   },
 

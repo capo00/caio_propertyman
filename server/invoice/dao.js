@@ -31,7 +31,8 @@ class InvoiceDao extends Dao {
   async markCancelled(id, by) {
     const item = await this.get(id);
     if (!item || item.cancelled) return false;
-    await this.update({ id, cancelled: true, cancelledAt: new Date().toISOString(), cancelledBy: by });
+    // Faktura nemá formulář úpravy a storno neposílá revizi -- `sys.rev` zůstane (`bumpRev: false`).
+    await this.update({ id, cancelled: true, cancelledAt: new Date().toISOString(), cancelledBy: by }, { bumpRev: false });
     return true;
   }
 }

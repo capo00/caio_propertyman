@@ -2,14 +2,15 @@ import { Error as AppError, AppConfig, Captcha, Language, Mailer, Validator } fr
 import serverConfig from "../server.config.js";
 import crud from "./crud.js";
 import { getOccupied } from "../services/availability.js";
-import { assertPricingApproved, calculatePrice, listPrices } from "../services/price.js";
+import { assertPricingApproved, breakdownPrice, calculatePrice, listPrices, priceRules } from "../services/price.js";
 import { isIsoDate, nightsBetween, todayIso } from "../services/dates.js";
-import { assertStayRules } from "../services/stay-rules.js";
+import { assertStayRules, stayViolationList } from "../services/stay-rules.js";
 import { STATE, STATE_LIST, ACTION_LIST, EMAIL_ACTION_LIST } from "./states.js";
 import { SCOPE_LIST } from "./scope.js";
+import { MANAGER_PROFILE_LIST } from "../../shared/roles.js";
 
 const CODE = "caio-propertyman/reservation";
-const ADMIN = ["authorities"];
+const ADMIN = MANAGER_PROFILE_LIST;
 /** `reason` of a reservation the owner enters for a guest as if it came from the web. */
 const ON_BEHALF = "onBehalf";
 // `maintenance` and `owner` mark a date block (no contact); `onBehalf` a reservation with a guest.
@@ -194,8 +195,10 @@ function readManualEmail(dtoIn) {
   const amount = readAmount(v, dtoIn, "amount");
   const dueDate = Object.hasOwn(dtoIn ?? {}, "dueDate") ? readDate(v, dtoIn, "dueDate") || undefined : undefined;
   const sendEmail = readFlag(v, dtoIn, "sendEmail", true);
+  // Revision of the reservation the modal loaded (optimistic lock, crud `assertRev`); the preview ignores it.
+  const sys = Validator.readSys(dtoIn, CODE);
   v.assert();
-  return { id, email, lang, message, keyCode: keyCode ?? undefined, amount, dueDate, sendEmail };
+  return { id, sys, email, lang, message, keyCode: keyCode ?? undefined, amount, dueDate, sendEmail };
 }
 
 /** Optional amount in CZK (whole crowns, above zero), or undefined. */
@@ -217,8 +220,10 @@ function readTransition(dtoIn) {
   const lang = readLang(v, dtoIn);
   const message = readMessage(v, dtoIn);
   const sendEmail = readFlag(v, dtoIn, "sendEmail", true);
+  // Revision of the reservation the modal loaded (optimistic lock, crud `assertRev`); the preview ignores it.
+  const sys = Validator.readSys(dtoIn, CODE);
   v.assert();
-  return { id, action, paidDate: paidDate || undefined, totalPrice, paidAmount, lang, message, sendEmail };
+  return { id, sys, action, paidDate: paidDate || undefined, totalPrice, paidAmount, lang, message, sendEmail };
 }
 
 /** Message to the guest from a modal -- goes into the email and into the history. */
@@ -457,8 +462,41 @@ export default {
   },
 
   // -----------------------------------------------------------------------------------------
-  // Admin (v2). Everything `auth: ["authorities"]`; the public use cases above stay unchanged.
+  // Admin (v2). Everything `auth: ADMIN` (shared/roles.js); the public use cases above stay unchanged.
   // -----------------------------------------------------------------------------------------
+
+  // The owner's Price list screen: the rules with their numbers, and the price of given dates night
+  // by night. Never public -- the guest gets only the resulting price (`price/calculate`).
+  "price/rules": {
+    method: "get",
+    auth: ADMIN,
+    fn: async () => priceRules(),
+  },
+
+  /**
+   * Any dates, also past ones and ones the web would refuse (the owner agrees exceptions): the rules
+   * broken come back in `warningList` instead of an error. Always by today's price list.
+   */
+  "price/breakdown": {
+    method: "get",
+    auth: ADMIN,
+    fn: async ({ dtoIn }) => {
+      const { dateFrom, dateTo } = readDateRange(dtoIn);
+      const nights = nightsBetween(dateFrom, dateTo);
+      // Also a guard against a huge `nightList` from a typo in the year.
+      if (nights > maxNights) {
+        // Not `invalid()`: this screen has no form field to show a field code at, the client shows the
+        // top-level one (lsi `errors`).
+        throw new AppError.Failed(`The maximum stay is ${maxNights} nights.`, { status: 400, code: `${CODE}/stayTooLong` });
+      }
+      const warningList = [
+        dateFrom < todayIso() && { reason: "arrivalInPast" },
+        nights < minNights && { reason: "stayTooShort", minNights },
+        ...stayViolationList(dateFrom, dateTo).map(({ message, ...violation }) => violation),
+      ].filter(Boolean);
+      return { ...breakdownPrice(dateFrom, dateTo), warningList };
+    },
+  },
 
   "reservation/list": {
     method: "get",
@@ -516,16 +554,20 @@ export default {
    * Edit: stay, contact, notes, price, deposit and due dates. The state does NOT change here --
    * that is `reservation/transition`. The guest gets the "reservation changed" email (H9) only
    * when something they see changed and the reservation is accepted; `sendEmail: false` turns it off.
+   *
+   * `sys: { rev }` = the revision the form was opened with (caio-ui `Crud` sends it): someone saved
+   * in between → 409 `revMismatch`. Without it the update is unconditional.
    */
   "reservation/update": {
     method: "post",
     auth: ADMIN,
     fn: async ({ dtoIn, identity }) => {
       const id = Validator.readId(dtoIn, CODE);
+      const sys = Validator.readSys(dtoIn, CODE);
       const { data, contact, payment, message, sendEmail, force } = readAdminReservation(dtoIn, { partial: true });
       const changes = { ...data, ...payment };
       if (contact) changes.contact = contact;
-      return crud.updateOwn({ id, changes, sendEmail, message, force, identity });
+      return crud.updateOwn({ id, sys, changes, sendEmail, message, force, identity });
     },
   },
 

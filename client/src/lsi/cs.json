@@ -402,6 +402,7 @@
     "back": "Zpět na úvod"
   },
   "errors": {
+    "caio-propertyman/reservation/stayTooLong": "Pobyt je delší než maximální délka.",
     "caio-propertyman/reservation/invalidDtoIn": {
       "caio-propertyman/reservation/invalidKeyCode": "Kód ke schránce jsou 3 až 10 číslic.",
       "caio-propertyman/reservation/keyCodeMissing": "Vyplňte prosím kód ke schránce na klíče.",
@@ -485,6 +486,9 @@
     "caio-propertyman/reservation/notOverdue": "Záloha ještě není po splatnosti. Rezervaci jde zrušit stornem.",
     "caio-propertyman/reservation/importedRecord": "Záznam pochází z importu a nejde měnit v aplikaci, příští synchronizace by změnu přepsala.",
     "caio-propertyman/reservation/concurrentChange": "Rezervaci mezitím změnil někdo jiný. Načtěte ji znovu.",
+    "caio-propertyman/reservation/revMismatch": "Záznam mezitím upravil někdo jiný. Zavřete formulář a otevřete ho znovu.",
+    "caio-propertyman/review/revMismatch": "Záznam mezitím upravil někdo jiný. Zavřete formulář a otevřete ho znovu.",
+    "caio-propertyman/icalFeed/revMismatch": "Záznam mezitím upravil někdo jiný. Zavřete formulář a otevřete ho znovu.",
     "caio-propertyman/reservation/variableSymbolConflict": "Nepodařilo se přidělit variabilní symbol, zkuste to znovu.",
     "caio-propertyman/reservation/variableSymbolExhausted": "Pro tento den příjezdu došly variabilní symboly.",
     "caio-propertyman/reservation/noPayment": "Blokace ani import nemají platby.",
@@ -521,11 +525,76 @@
     "caio-server/*": "Akce se nepodařila. Zkuste to prosím znovu."
   },
   "admin": {
+    "roles": { "operatives": "Provozní" },
+    "pricing": {
+      "heading": "Výpočet ceny",
+      "calcHeader": "Spočítat termín",
+      "calcRange": "Příjezd – odjezd",
+      "calcInfo": "Cena podle dnešního ceníku. Nic se neukládá.",
+      "night": "Noc",
+      "why": "Proč",
+      "base": "Základ",
+      "rate": "Sazba",
+      "price": "Cena",
+      "ordinary": "běžná noc",
+      "cleaning": "Úklid",
+      "subtotal": "Mezisoučet",
+      "rounding": "Zaokrouhlení",
+      "total": "Cena pobytu",
+      "reason": {
+        "easter": "Velikonoce",
+        "holiday": "svátek",
+        "holidaySummer": "svátek v létě bez přirážky",
+        "weekend": "víkend",
+        "weekendLongStay": "víkend bez přirážky (delší pobyt)",
+        "christmas": "vánoční pobyt",
+        "silvester": "silvestrovský pobyt"
+      },
+      "warningHeader": "Z webu by se tento termín nedal rezervovat:",
+      "warning": {
+        "arrivalInPast": "Příjezd je v minulosti.",
+        "stayTooShort": "Nejkratší pobyt: ${minNights}.",
+        "christmasMinNights": "Nejkratší pobyt přes Vánoce: ${minNights}.",
+        "silvesterMinNights": "Nejkratší pobyt přes Silvestr: ${minNights}.",
+        "easterMinNights": "Nejkratší pobyt přes Velikonoce: ${minNights}.",
+        "summerWeekOnly": "Pobyt s nocí v období ${from} – ${to} musí trvat přesně ${nights}."
+      },
+      "rulesHeader": "Pravidla",
+      "rulesInfo": "Noc se počítá ke dni, kdy končí: noc z pátku na sobotu je sobotní.",
+      "baseHeader": "Základ",
+      "firstNights": "Prvních nocí (${count}), za noc",
+      "nextNight": "Každá další noc",
+      "cleaningOnce": "Úklid, jednou za pobyt",
+      "roundTo": "Cena se zaokrouhluje nahoru na",
+      "surchargeHeader": "Sazby (procenta ze základní ceny noci, nesčítají se)",
+      "weekend": "Víkend (noc na sobotu a neděli)",
+      "weekendNote": "jen u pobytu, který není delší než ${nights}",
+      "holiday": "Svátek",
+      "holidayNote": "ne u pobytu s nocí v období ${from} – ${to}",
+      "easter": "Velikonoční noc",
+      "easterNote": "o Velikonocích jen noci na tyto dny: ${days}",
+      "christmas": "Vánoce",
+      "christmasNote": "celý pobyt, pokud obsahuje noci na ${days}; přednost před Silvestrem",
+      "silvester": "Silvestr",
+      "silvesterNote": "celý pobyt, pokud obsahuje noc na ${days}",
+      "holidaysHeader": "Svátky",
+      "limitsHeader": "Omezení pro rezervace z webu",
+      "limitsInfo": "Blokace a ruční rezervace v administraci je obejít mohou, rezervace v zastoupení hosta ne.",
+      "limitMin": "Nejkratší pobyt",
+      "limitMax": "Nejdelší pobyt",
+      "limitChristmas": "Přes Vánoce nejméně",
+      "limitSilvester": "Přes Silvestr nejméně",
+      "limitEaster": "Přes Velikonoce nejméně",
+      "limitSummer": "Pobyt s aspoň jednou nocí v období ${from} – ${to} musí trvat přesně",
+      "minOne": "Vyberte alespoň jednu noc: odjezd musí být po příjezdu.",
+      "surchargeInfo": "Úklid se nenásobí."
+    },
     "nav": {
       "title": "Správa",
       "reservations": "Rezervace",
       "reviews": "Recenze",
       "ical": "Kalendáře",
+      "pricing": "Ceník",
       "settings": "Nastavení"
     },
     "filter": {
@@ -755,6 +824,7 @@
       "formatHtml": "HTML",
       "formatText": "Text",
       "stateChanged": "Stav rezervace se mezitím změnil. Vyberte akci znovu.",
+      "changedMeanwhile": "Záznam mezitím upravil někdo jiný. Načetla se aktuální verze, zkontrolujte údaje a akci zopakujte.",
       "pickAction": "Vyberte akci.",
       "noActions": "S rezervací teď nejde udělat žádnou změnu stavu."
     },
@@ -838,6 +908,10 @@
       "back": "Zpět"
     },
     "settings": {
+      "heading": "Nastavení",
+      "save": "Uložit",
+      "saved": "Nastavení uloženo.",
+      "invalidValue": "Zkontrolujte tuto hodnotu.",
       "label": "Roubenka",
       "ownerHeader": "Žádosti a upozornění",
       "ownerEmail": "E-mail majitele",

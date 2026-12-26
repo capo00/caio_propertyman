@@ -402,6 +402,7 @@
     "back": "Powrót na stronę główną"
   },
   "errors": {
+    "caio-propertyman/reservation/stayTooLong": "Pobyt jest dłuższy niż maksymalna długość.",
     "caio-propertyman/reservation/invalidDtoIn": {
       "caio-propertyman/reservation/invalidKeyCode": "Kod do skrytki ma od 3 do 10 cyfr.",
       "caio-propertyman/reservation/keyCodeMissing": "Wpisz kod do skrytki na klucze.",
@@ -485,6 +486,9 @@
     "caio-propertyman/reservation/notOverdue": "Zaliczka nie jest jeszcze przeterminowana. Rezerwację można anulować.",
     "caio-propertyman/reservation/importedRecord": "Ten wpis pochodzi z importu i nie można go zmienić w aplikacji; następna synchronizacja nadpisałaby zmianę.",
     "caio-propertyman/reservation/concurrentChange": "Ktoś inny zmienił w międzyczasie rezerwację. Prosimy wczytać ją ponownie.",
+    "caio-propertyman/reservation/revMismatch": "Ktoś inny zmienił w międzyczasie ten zapis. Prosimy zamknąć formularz i otworzyć go ponownie.",
+    "caio-propertyman/review/revMismatch": "Ktoś inny zmienił w międzyczasie ten zapis. Prosimy zamknąć formularz i otworzyć go ponownie.",
+    "caio-propertyman/icalFeed/revMismatch": "Ktoś inny zmienił w międzyczasie ten zapis. Prosimy zamknąć formularz i otworzyć go ponownie.",
     "caio-propertyman/reservation/variableSymbolConflict": "Nie udało się przydzielić tytułu przelewu. Prosimy spróbować ponownie.",
     "caio-propertyman/reservation/variableSymbolExhausted": "Na ten dzień przyjazdu skończyły się tytuły przelewu.",
     "caio-propertyman/reservation/noPayment": "Blokada ani import nie mają płatności.",
@@ -521,11 +525,76 @@
     "caio-server/*": "Coś poszło nie tak. Prosimy spróbować ponownie."
   },
   "admin": {
+    "roles": { "operatives": "Obsługa" },
+    "pricing": {
+      "heading": "Obliczanie ceny",
+      "calcHeader": "Oblicz termin",
+      "calcRange": "Przyjazd – wyjazd",
+      "calcInfo": "Cena według dzisiejszego cennika. Nic nie jest zapisywane.",
+      "night": "Noc",
+      "why": "Dlaczego",
+      "base": "Podstawa",
+      "rate": "Stawka",
+      "price": "Cena",
+      "ordinary": "zwykła noc",
+      "cleaning": "Sprzątanie",
+      "subtotal": "Suma częściowa",
+      "rounding": "Zaokrąglenie",
+      "total": "Cena pobytu",
+      "reason": {
+        "easter": "Wielkanoc",
+        "holiday": "święto",
+        "holidaySummer": "święto latem bez dopłaty",
+        "weekend": "weekend",
+        "weekendLongStay": "weekend bez dopłaty (dłuższy pobyt)",
+        "christmas": "pobyt bożonarodzeniowy",
+        "silvester": "pobyt sylwestrowy"
+      },
+      "warningHeader": "Przez stronę nie dałoby się zarezerwować tego terminu:",
+      "warning": {
+        "arrivalInPast": "Przyjazd jest w przeszłości.",
+        "stayTooShort": "Najkrótszy pobyt: ${minNights}.",
+        "christmasMinNights": "Najkrótszy pobyt w Boże Narodzenie: ${minNights}.",
+        "silvesterMinNights": "Najkrótszy pobyt w Sylwestra: ${minNights}.",
+        "easterMinNights": "Najkrótszy pobyt w Wielkanoc: ${minNights}.",
+        "summerWeekOnly": "Pobyt z nocą w okresie ${from} – ${to} musi trwać dokładnie ${nights}."
+      },
+      "rulesHeader": "Zasady",
+      "rulesInfo": "Noc liczy się do dnia, w którym się kończy: noc z piątku na sobotę to noc sobotnia.",
+      "baseHeader": "Podstawa",
+      "firstNights": "Pierwsze noce (${count}), za noc",
+      "nextNight": "Każda kolejna noc",
+      "cleaningOnce": "Sprzątanie, raz za pobyt",
+      "roundTo": "Cenę zaokrągla się w górę do",
+      "surchargeHeader": "Stawki (procent podstawowej ceny noclegu, nie sumują się)",
+      "weekend": "Weekend (noc na sobotę i niedzielę)",
+      "weekendNote": "tylko przy pobycie nie dłuższym niż ${nights}",
+      "holiday": "Święto",
+      "holidayNote": "nie przy pobycie z nocą w okresie ${from} – ${to}",
+      "easter": "Noc wielkanocna",
+      "easterNote": "w Wielkanoc tylko noce na te dni: ${days}",
+      "christmas": "Boże Narodzenie",
+      "christmasNote": "cały pobyt, jeśli obejmuje noce na ${days}; ma pierwszeństwo przed Sylwestrem",
+      "silvester": "Sylwester",
+      "silvesterNote": "cały pobyt, jeśli obejmuje noc na ${days}",
+      "holidaysHeader": "Święta",
+      "limitsHeader": "Ograniczenia rezerwacji przez stronę",
+      "limitsInfo": "Blokady i ręczne rezerwacje w panelu mogą je obejść, rezerwacje w imieniu gościa nie.",
+      "limitMin": "Najkrótszy pobyt",
+      "limitMax": "Najdłuższy pobyt",
+      "limitChristmas": "W Boże Narodzenie co najmniej",
+      "limitSilvester": "W Sylwestra co najmniej",
+      "limitEaster": "W Wielkanoc co najmniej",
+      "limitSummer": "Pobyt z choć jedną nocą w okresie ${from} – ${to} musi trwać dokładnie",
+      "minOne": "Wybierz co najmniej jedną noc: wyjazd musi być po przyjeździe.",
+      "surchargeInfo": "Sprzątanie nie jest mnożone."
+    },
     "nav": {
       "title": "Zarządzanie",
       "reservations": "Rezerwacje",
       "reviews": "Opinie",
       "ical": "Kalendarze",
+      "pricing": "Cennik",
       "settings": "Ustawienia"
     },
     "filter": {
@@ -755,6 +824,7 @@
       "formatHtml": "HTML",
       "formatText": "Tekst",
       "stateChanged": "Stan rezerwacji w międzyczasie się zmienił. Wybierz akcję ponownie.",
+      "changedMeanwhile": "Ktoś inny zmienił w międzyczasie ten zapis. Wczytano aktualną wersję, sprawdź dane i powtórz akcję.",
       "pickAction": "Wybierz akcję.",
       "noActions": "Stanu tej rezerwacji nie można teraz zmienić."
     },
@@ -838,6 +908,10 @@
       "back": "Wstecz"
     },
     "settings": {
+      "heading": "Ustawienia",
+      "save": "Zapisz",
+      "saved": "Ustawienia zapisane.",
+      "invalidValue": "Sprawdź tę wartość.",
       "label": "Domek",
       "ownerHeader": "Zapytania i powiadomienia",
       "ownerEmail": "E-mail właściciela",

@@ -1,13 +1,14 @@
 import { Validator } from "caio-server";
 import crud from "./crud.js";
+import { MANAGER_PROFILE_LIST } from "../../shared/roles.js";
 
 const CODE = "caio-propertyman/review";
-const ADMIN = ["authorities"];
+const ADMIN = MANAGER_PROFILE_LIST;
 const STATE_LIST = ["pending", "approved", "rejected"];
 
 /** Je ten, kdo se ptá, správce? `resolveIdentity` běží před KAŽDÝM use casem, i veřejným. */
 function isAdmin(identity) {
-  return !!identity?.profileList?.includes(ADMIN[0]);
+  return !!identity?.profileList?.some((profile) => ADMIN.includes(profile));
 }
 
 /**
@@ -69,7 +70,9 @@ export default {
     auth: ADMIN,
     fn: async ({ dtoIn }) => {
       const id = Validator.readId(dtoIn, CODE);
-      return crud.update({ id, ...readReview(dtoIn, { partial: true }) });
+      // `sys.rev` načtené položky (formulář ho posílá zpět): zapíše se, jen když ji mezitím nikdo
+      // neuložil, jinak 409 `…/review/revMismatch`. Bez něj se zapíše bez kontroly.
+      return crud.update({ id, sys: Validator.readSys(dtoIn, CODE), ...readReview(dtoIn, { partial: true }) });
     },
   },
 

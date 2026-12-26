@@ -402,6 +402,7 @@
     "back": "Back to home"
   },
   "errors": {
+    "caio-propertyman/reservation/stayTooLong": "The stay is longer than the maximum length.",
     "caio-propertyman/reservation/invalidDtoIn": {
       "caio-propertyman/reservation/invalidKeyCode": "The key box code is 3 to 10 digits.",
       "caio-propertyman/reservation/keyCodeMissing": "Please fill in the key box code.",
@@ -485,6 +486,9 @@
     "caio-propertyman/reservation/notOverdue": "The deposit is not overdue yet. The booking can be cancelled instead.",
     "caio-propertyman/reservation/importedRecord": "This record comes from an import and cannot be changed in the app; the next sync would overwrite the change.",
     "caio-propertyman/reservation/concurrentChange": "Someone else changed the booking in the meantime. Please reload it.",
+    "caio-propertyman/reservation/revMismatch": "Someone else changed the record in the meantime. Close the form and open it again.",
+    "caio-propertyman/review/revMismatch": "Someone else changed the record in the meantime. Close the form and open it again.",
+    "caio-propertyman/icalFeed/revMismatch": "Someone else changed the record in the meantime. Close the form and open it again.",
     "caio-propertyman/reservation/variableSymbolConflict": "A payment reference could not be assigned. Please try again.",
     "caio-propertyman/reservation/variableSymbolExhausted": "No payment references are left for this arrival day.",
     "caio-propertyman/reservation/noPayment": "A block or an import has no payments.",
@@ -521,11 +525,76 @@
     "caio-server/*": "Something went wrong. Please try again."
   },
   "admin": {
+    "roles": { "operatives": "Operations" },
+    "pricing": {
+      "heading": "Price calculation",
+      "calcHeader": "Calculate dates",
+      "calcRange": "Arrival – departure",
+      "calcInfo": "Price by today's price list. Nothing is saved.",
+      "night": "Night",
+      "why": "Why",
+      "base": "Base",
+      "rate": "Rate",
+      "price": "Price",
+      "ordinary": "ordinary night",
+      "cleaning": "Cleaning",
+      "subtotal": "Subtotal",
+      "rounding": "Rounding",
+      "total": "Price of the stay",
+      "reason": {
+        "easter": "Easter",
+        "holiday": "holiday",
+        "holidaySummer": "summer holiday, no surcharge",
+        "weekend": "weekend",
+        "weekendLongStay": "weekend, no surcharge (longer stay)",
+        "christmas": "Christmas stay",
+        "silvester": "New Year's Eve stay"
+      },
+      "warningHeader": "These dates could not be booked on the web:",
+      "warning": {
+        "arrivalInPast": "The arrival is in the past.",
+        "stayTooShort": "Shortest stay: ${minNights}.",
+        "christmasMinNights": "Shortest stay over Christmas: ${minNights}.",
+        "silvesterMinNights": "Shortest stay over New Year's Eve: ${minNights}.",
+        "easterMinNights": "Shortest stay over Easter: ${minNights}.",
+        "summerWeekOnly": "A stay with a night between ${from} and ${to} must be exactly ${nights}."
+      },
+      "rulesHeader": "Rules",
+      "rulesInfo": "A night belongs to the day it ends: the night from Friday to Saturday is a Saturday night.",
+      "baseHeader": "Base",
+      "firstNights": "First nights (${count}), per night",
+      "nextNight": "Each further night",
+      "cleaningOnce": "Cleaning, once per stay",
+      "roundTo": "The price is rounded up to",
+      "surchargeHeader": "Rates (percent of the base night price, they do not add up)",
+      "weekend": "Weekend (nights leading into Saturday and Sunday)",
+      "weekendNote": "only for stays no longer than ${nights}",
+      "holiday": "Public holiday",
+      "holidayNote": "not for a stay with a night between ${from} and ${to}",
+      "easter": "Easter night",
+      "easterNote": "at Easter only the nights leading into: ${days}",
+      "christmas": "Christmas",
+      "christmasNote": "the whole stay if it has the nights leading into ${days}; takes precedence over New Year's Eve",
+      "silvester": "New Year's Eve",
+      "silvesterNote": "the whole stay if it has the night leading into ${days}",
+      "holidaysHeader": "Public holidays",
+      "limitsHeader": "Limits for bookings from the web",
+      "limitsInfo": "Blocks and manual bookings in the admin can bypass them, bookings on behalf of a guest cannot.",
+      "limitMin": "Shortest stay",
+      "limitMax": "Longest stay",
+      "limitChristmas": "Over Christmas at least",
+      "limitSilvester": "Over New Year's Eve at least",
+      "limitEaster": "Over Easter at least",
+      "limitSummer": "A stay with any night between ${from} and ${to} must be exactly",
+      "minOne": "Choose at least one night: departure must be after arrival.",
+      "surchargeInfo": "Cleaning is not multiplied."
+    },
     "nav": {
       "title": "Admin",
       "reservations": "Reservations",
       "reviews": "Reviews",
       "ical": "Calendars",
+      "pricing": "Prices",
       "settings": "Settings"
     },
     "filter": {
@@ -755,6 +824,7 @@
       "formatHtml": "HTML",
       "formatText": "Text",
       "stateChanged": "The reservation status has changed in the meantime. Please choose the action again.",
+      "changedMeanwhile": "Someone else changed the record in the meantime. The current version has been loaded; please check the details and repeat the action.",
       "pickAction": "Choose an action.",
       "noActions": "No status change is possible for this reservation right now."
     },
@@ -838,6 +908,10 @@
       "back": "Back"
     },
     "settings": {
+      "heading": "Settings",
+      "save": "Save",
+      "saved": "Settings saved.",
+      "invalidValue": "Check this value.",
       "label": "Cottage",
       "ownerHeader": "Requests and notifications",
       "ownerEmail": "Owner's e-mail",

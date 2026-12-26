@@ -159,6 +159,12 @@ Formát je stejný jako `caio-devkit/docs/decisions.md`.
   Naměřeno: `index.js` 163,7 → 121,9 kB a veřejná stránka nenačte z `libs/` ani jednu
   z těch knihoven.
 
+- **Dva profily správy: `authorities` a `operatives`** (2026-12-26, majitel; `shared/roles.js`).
+  `authorities` může všechno. `operatives` vše z provozu, z Nastavení jen údaje roubenky
+  (`app.private`), žádné identity ani role. Poštu a registraci nesmí schválně: kdo změní SMTP,
+  přečte si odkaz na obnovu hesla a převezme účet s `authorities`. `sys/settings/adminGet` a
+  `update` proto appka přepisuje (`server/app-settings/api.js`, seznam povoleného) a pro
+  `operatives` má vlastní formulář — obrazovka z caio-ui záložky skrýt neumí.
 - **Profil správce je `authorities`, ne vlastní `owner`** (2026-09-14, majitel).
   `Authentication.createApi()` v `caio-serveru` má `authorities` natvrdo jako jediný profil,
   který smí na identity (`identity/adminList`, `identity/update`, `member/*`) — s vlastním
@@ -694,6 +700,11 @@ Formát je stejný jako `caio-devkit/docs/decisions.md`.
     a počítá se v celých číslech — v plovoucí čárce by zaokrouhlení nahoru mohlo přidat 500 Kč.
   - **Host vidí jen jednu výslednou cenu za pobyt.** Žádný rozpad na noci ani zmínka
     o úklidu (ani ve formuláři, ani v ceníku). Počet osob cenu neovlivňuje.
+  - **Majitelka rozpad a pravidla vidí** ve správě na `/admin/pricing` (2026-12-26): cenu
+    libovolného termínu po nocích (`price/breakdown`, i minulého nebo takového, který web
+    odmítne — s upozorněním) a pravidla s čísly (`price/rules`), obojí jen po přihlášení.
+    Jen ke čtení. Částky ani procenta nejsou v lsi (sdílí je veřejný web), chodí ze serveru.
+    Nové pravidlo v `services/price.js` se musí doplnit i do textů obrazovky.
   - **Stránka Ceník ukazuje jen víkend (2 noci) a týden (7 nocí)**, nic víc (majitel,
     2026-10-12). Čísla nemá v klientovi — bere je z `price/list`, který je počítá stejnou
     funkcí jako rezervaci, takže se web a potvrzení nemůžou rozejít. Cenu jiného termínu

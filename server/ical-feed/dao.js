@@ -8,7 +8,10 @@ import { Dao } from "caio-server";
 // takže by je neaktualizoval ani nesmazal, a v kalendáři by zůstaly navěky obsazené termíny.
 class IcalFeedDao extends Dao {
   constructor() {
-    super("ical_feed");
+    // `codePrefix`: souběžná úprava (`sys.rev`) je 409 `caio-propertyman/icalFeed/revMismatch`.
+    // Duplicitní `code` při souběžném založení to nezachrání: Dao sice hodí 400 `…/codeNotUnique`,
+    // ale `Crud.create` ho zabalí do `createFailed` (500) -- proto kontrola předem v crud.js.
+    super("ical_feed", { codePrefix: "caio-propertyman/icalFeed" });
   }
 
   createIndexes() {

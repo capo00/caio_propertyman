@@ -58,7 +58,8 @@ export default {
 
     pricing: {
       // Price list approved by the owner 2026-10-12. The guest always sees only ONE resulting price
-      // for the stay -- the breakdown into nights, surcharges and cleaning is never shown anywhere.
+      // for the stay -- the breakdown into nights, surcharges and cleaning is never shown to guests
+      // (the owner sees it in the admin: `price/breakdown`, `price/rules`).
       approved: true,
 
       // Calculation (services/price.js):

@@ -176,6 +176,22 @@ function concurrentChange() {
   return failed("concurrentChange", "The reservation was changed by someone else in the meantime. Reload it.", 409);
 }
 
+/**
+ * Optimistic lock against what the client loaded: `sys` from dtoIn (`Validator.readSys`) is
+ * `{ rev }` of the reservation the form / modal was opened with. Someone saved in between → 409
+ * `revMismatch` with the current revision in `dtoOut.rev` (as caio-server `Dao.update` answers).
+ * Without `sys.rev` nothing is checked. A record from before `sys.rev` counts as revision 0.
+ *
+ * The write itself stays `dao.updateIfCurrent` (state + `sys.mts` of `current`): this check covers
+ * the time in the client, that one the window between the read and the write on the server.
+ */
+function assertRev(current, sys) {
+  if (sys?.rev == null) return;
+  const rev = current.sys?.rev ?? 0;
+  if (rev === sys.rev) return;
+  throw failed("revMismatch", `The reservation was changed meanwhile (revision ${rev}, expected ${sys.rev}).`, 409, { dtoOut: { rev } });
+}
+
 function assertPlan(doc) {
   const bad = planProblems(doc);
   if (!Object.keys(bad).length) return;
@@ -427,9 +443,10 @@ class ReservationCrud extends Crud {
    * The write is conditional (optimistic lock), so a concurrent transition or update overwrites nothing.
    */
   /** @param preview  as in `createManual`: only the change email (H9) that the update would send. */
-  async updateOwn({ id, changes, sendEmail: shouldSend = true, message, force, identity, preview = false }) {
+  async updateOwn({ id, sys, changes, sendEmail: shouldSend = true, message, force, identity, preview = false }) {
     const current = await this._get(id);
     assertEditable(current);
+    if (!preview) assertRev(current, sys);
 
     const set = {};
     for (const [key, value] of Object.entries(changes)) {
@@ -508,7 +525,7 @@ class ReservationCrud extends Crud {
    * transition, performs it conditionally (optimistic lock: neither the state nor `sys.mts` changed
    * since the read), sends an email and records the event.
    */
-  async transition({ id, action, sendEmail: shouldSend = true, message, paidDate, paidAmount, totalPrice, lang, identity }) {
+  async transition({ id, sys, action, sendEmail: shouldSend = true, message, paidDate, paidAmount, totalPrice, lang, identity }) {
     const current = await this._get(id);
     const ctx = { today: today() };
     const problem = transitionProblem(current, action, ctx);
@@ -516,6 +533,8 @@ class ReservationCrud extends Crud {
       const [status, text] = TRANSITION_PROBLEM[problem];
       throw failed(problem, text, status, { dtoOut: { state: current.state, actionList: allowedActions(current, ctx) } });
     }
+    // After the transition check: an action no longer possible keeps its own 409 with `actionList`.
+    assertRev(current, sys);
     const def = TRANSITIONS[action];
     const set = await this._transitionSet(current, action, ctx, { paidDate, paidAmount, totalPrice, lang });
     // Money the owner changed in the modal (price on approval, the amount actually received) --
@@ -658,7 +677,7 @@ class ReservationCrud extends Crud {
    *                 wifiMissing }`; `wifiMissing` = the arrival information goes without Wi-Fi,
    *                 the Settings have no network name -- the modal warns about it).
    */
-  async sendManualEmail({ id, email, lang, message, keyCode, amount, dueDate, sendEmail: shouldSend = true, identity, preview = false }) {
+  async sendManualEmail({ id, sys, email, lang, message, keyCode, amount, dueDate, sendEmail: shouldSend = true, identity, preview = false }) {
     let current = await this._get(id);
     const ctx = { today: today() };
     const problem = emailProblem(current, email, ctx);
@@ -666,6 +685,8 @@ class ReservationCrud extends Crud {
       const [status, text] = EMAIL_PROBLEM[problem];
       throw failed(problem, text, status, { dtoOut: { state: current.state, emailActionList: allowedEmails(current, ctx) } });
     }
+    // The modal's amount, due date and key box code come from the reservation it loaded.
+    if (!preview) assertRev(current, sys);
 
     // Only a payment reminder has something to save without the e-mail (amount, due date). The arrival
     // information without the e-mail would do nothing -- it always goes out.
@@ -703,13 +724,18 @@ class ReservationCrud extends Crud {
 
     const [record] = await sendAll([email], lang ? { ...current, lang } : current, options);
     await afterWrite("manual email", async () => {
-      const set = {};
       if (record?.status === "sent") {
-        set[`reminder.${REMINDER_FIELD[email]}`] = record.sentAt;
-        if (lang && lang !== current.lang) set.lang = lang;
-        if (code && code !== current.keyCode) set.keyCode = code;
+        // Dva zápisy podle toho, jestli pole edituje formulář úpravy (`bumpRev`, caio-server):
+        // - čas odeslání připomínky je evidence serveru, žádný formulář ho nemění -> revize zůstane,
+        //   otevřený formulář úpravy kvůli odeslanému e-mailu nedostane falešné 409;
+        // - jazyk a kód ke schránce zvolila majitelka v modálu a jsou i ve formuláři úpravy
+        //   (`readAdminReservation`) -> revize se zvedne, starší formulář je jinak tiše nepřepíše.
+        await dao.updateFields(id, { [`reminder.${REMINDER_FIELD[email]}`]: record.sentAt }, { bumpRev: false });
+        const chosen = {};
+        if (lang && lang !== current.lang) chosen.lang = lang;
+        if (code && code !== current.keyCode) chosen.keyCode = code;
+        if (Object.keys(chosen).length) await dao.updateFields(id, chosen, { bumpRev: true });
       }
-      if (Object.keys(set).length) await dao.updateFields(id, set);
       await dao.pushEvent(id, createEvent("email", {
         by: actorOf(identity),
         email,
@@ -815,7 +841,8 @@ class ReservationCrud extends Crud {
         });
         created++;
       } else if (current.dateFrom !== dateFrom || current.dateTo !== dateTo) {
-        await dao.update({ id: current.id, dateFrom, dateTo });
+        // The import's own write, not a user's edit (imported records are not editable anyway): `sys.rev` stays.
+        await dao.update({ id: current.id, dateFrom, dateTo }, { bumpRev: false });
         updated++;
       }
     }

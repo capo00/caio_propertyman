@@ -1,9 +1,10 @@
 import { Validator } from "caio-server";
 import crud from "./crud.js";
 import { isIsoDate } from "../services/dates.js";
+import { MANAGER_PROFILE_LIST } from "../../shared/roles.js";
 
 const CODE = "caio-propertyman/invoice";
-const ADMIN = ["authorities"];
+const ADMIN = MANAGER_PROFILE_LIST;
 const MAX_LINES = 10;
 const MAX_AMOUNT = 10_000_000;
 

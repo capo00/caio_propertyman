@@ -60,11 +60,17 @@ class IcalFeedCrud extends Crud {
     return (await reservationDao.findByFeed(code)).length;
   }
 
-  /** Result of the last import run. Written by ical-import after each feed. */
+  /**
+   * Result of the last import run. Written by ical-import after each feed.
+   *
+   * Without `sys` -- an internal write, always unconditional (the import has no revision to check).
+   * `{ bumpRev: false }`: `sys.mts` moves, `sys.rev` does not, so a feed form open during a sync
+   * saves without a false 409. Straight to the dao: `Crud.update` does not pass the option on.
+   */
   async setLastSync(code, lastSync) {
     const feed = await dao.findByCode(code);
     if (!feed) return null;
-    return super.update({ id: feed.id, lastSync });
+    return dao.update({ id: feed.id, lastSync }, { bumpRev: false });
   }
 }
 

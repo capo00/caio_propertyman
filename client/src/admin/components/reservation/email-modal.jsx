@@ -3,7 +3,7 @@ import Uu5Elements from "uu5g05-elements";
 import Config from "../../../config/config.js";
 import { UiElements } from "caio-ui";
 import importLsi, { lsi, ERROR_LSI } from "../../../lsi/import-lsi.js";
-import { getReservation, previewReservationSendEmail, sendReservationEmail } from "../../calls.js";
+import { getReservation, isChangedMeanwhile, previewReservationSendEmail, revDtoIn, sendReservationEmail } from "../../calls.js";
 import { DueAlert } from "./summary.jsx";
 import EmailPreviewModal from "./email-preview-modal.jsx";
 import { DateValue, EMAIL_ACTION_META, emailLabelCode, isFullPayment, Price, todayIso } from "./fields.jsx";
@@ -143,6 +143,8 @@ const EmailModal = createVisualComponent({
           ...(withEmail ? { lang, message: message || undefined } : null),
           ...(arrival ? { keyCode } : null),
           ...planChanges,
+          // Revize, kterou modál ukazuje: mezitím ji někdo změnil → 409 `revMismatch`, catch načte znovu.
+          ...revDtoIn(item),
         });
         const outcome = withEmail ? sendResult(result, email) : "saved";
         const ok = outcome === "sent" || outcome === "saved";
@@ -150,11 +152,15 @@ const EmailModal = createVisualComponent({
         onDone?.(result);
         onClose?.();
       } catch (e) {
-        addAlert({ message: errorMessage(e), priority: "error" });
+        const changed = isChangedMeanwhile(e);
+        // Modál se načte znovu na místě (ne „zavřete a otevřete“ jako formulář) -- vlastní text.
+        addAlert({ message: changed ? transitionLsi.changedMeanwhile : errorMessage(e), priority: "error" });
         // Stav se mohl mezitím změnit (409) -- znovu načíst, ať modál ukazuje pravdu.
         getReservation(id)
           .then((data) => {
             setItem(data);
+            // Po cizí změně zůstane, co uživatel zadal (částka, splatnost), ať akci jen zopakuje.
+            if (changed) return;
             const fresh = reminderPlan(data, email);
             setAmount(fresh.amount);
             setDueDate(fresh.dueDate);

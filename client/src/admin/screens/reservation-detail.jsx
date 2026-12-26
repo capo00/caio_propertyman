@@ -132,7 +132,7 @@ const ReservationDetail = createVisualComponent({
 
         {transition && <TransitionModal id={item.id} action={transition} onClose={() => setTransition(null)} onDone={load} />}
         {emailing && <EmailModal id={item.id} email={emailing} onClose={() => setEmailing(null)} onDone={load} />}
-        {editing && <EditModal item={item} onClose={() => setEditing(false)} onSaved={load} />}
+        {editing && <EditModal item={item} onClose={() => setEditing(false)} onSaved={load} onStale={load} />}
       </>
     );
   },

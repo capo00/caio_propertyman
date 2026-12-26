@@ -402,6 +402,7 @@
     "back": "Zurück zur Startseite"
   },
   "errors": {
+    "caio-propertyman/reservation/stayTooLong": "Der Aufenthalt ist länger als die Höchstdauer.",
     "caio-propertyman/reservation/invalidDtoIn": {
       "caio-propertyman/reservation/invalidKeyCode": "Der Code für den Schlüsselsafe hat 3 bis 10 Ziffern.",
       "caio-propertyman/reservation/keyCodeMissing": "Bitte füllen Sie den Code für den Schlüsselsafe aus.",
@@ -485,6 +486,9 @@
     "caio-propertyman/reservation/notOverdue": "Die Anzahlung ist noch nicht überfällig. Die Buchung kann stattdessen storniert werden.",
     "caio-propertyman/reservation/importedRecord": "Dieser Eintrag stammt aus einem Import und kann in der App nicht geändert werden; die nächste Synchronisierung würde die Änderung überschreiben.",
     "caio-propertyman/reservation/concurrentChange": "Die Buchung wurde inzwischen von jemand anderem geändert. Bitte laden Sie sie neu.",
+    "caio-propertyman/reservation/revMismatch": "Der Eintrag wurde inzwischen von jemand anderem geändert. Bitte schließen Sie das Formular und öffnen Sie es erneut.",
+    "caio-propertyman/review/revMismatch": "Der Eintrag wurde inzwischen von jemand anderem geändert. Bitte schließen Sie das Formular und öffnen Sie es erneut.",
+    "caio-propertyman/icalFeed/revMismatch": "Der Eintrag wurde inzwischen von jemand anderem geändert. Bitte schließen Sie das Formular und öffnen Sie es erneut.",
     "caio-propertyman/reservation/variableSymbolConflict": "Es konnte kein Verwendungszweck vergeben werden. Bitte versuchen Sie es erneut.",
     "caio-propertyman/reservation/variableSymbolExhausted": "Für diesen Anreisetag sind keine Verwendungszwecke mehr frei.",
     "caio-propertyman/reservation/noPayment": "Eine Sperre oder ein Import hat keine Zahlungen.",
@@ -521,11 +525,76 @@
     "caio-server/*": "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut."
   },
   "admin": {
+    "roles": { "operatives": "Betrieb" },
+    "pricing": {
+      "heading": "Preisberechnung",
+      "calcHeader": "Termin berechnen",
+      "calcRange": "Anreise – Abreise",
+      "calcInfo": "Preis nach der heutigen Preisliste. Es wird nichts gespeichert.",
+      "night": "Nacht",
+      "why": "Warum",
+      "base": "Grundpreis",
+      "rate": "Satz",
+      "price": "Preis",
+      "ordinary": "normale Nacht",
+      "cleaning": "Reinigung",
+      "subtotal": "Zwischensumme",
+      "rounding": "Rundung",
+      "total": "Preis des Aufenthalts",
+      "reason": {
+        "easter": "Ostern",
+        "holiday": "Feiertag",
+        "holidaySummer": "Feiertag im Sommer ohne Zuschlag",
+        "weekend": "Wochenende",
+        "weekendLongStay": "Wochenende ohne Zuschlag (längerer Aufenthalt)",
+        "christmas": "Weihnachtsaufenthalt",
+        "silvester": "Silvesteraufenthalt"
+      },
+      "warningHeader": "Über die Website ließe sich dieser Termin nicht buchen:",
+      "warning": {
+        "arrivalInPast": "Die Anreise liegt in der Vergangenheit.",
+        "stayTooShort": "Kürzester Aufenthalt: ${minNights}.",
+        "christmasMinNights": "Kürzester Aufenthalt über Weihnachten: ${minNights}.",
+        "silvesterMinNights": "Kürzester Aufenthalt über Silvester: ${minNights}.",
+        "easterMinNights": "Kürzester Aufenthalt über Ostern: ${minNights}.",
+        "summerWeekOnly": "Ein Aufenthalt mit einer Nacht zwischen ${from} und ${to} muss genau ${nights} dauern."
+      },
+      "rulesHeader": "Regeln",
+      "rulesInfo": "Eine Nacht zählt zu dem Tag, an dem sie endet: die Nacht von Freitag auf Samstag ist eine Samstagnacht.",
+      "baseHeader": "Grundpreis",
+      "firstNights": "Erste Nächte (${count}), pro Nacht",
+      "nextNight": "Jede weitere Nacht",
+      "cleaningOnce": "Reinigung, einmal pro Aufenthalt",
+      "roundTo": "Der Preis wird aufgerundet auf",
+      "surchargeHeader": "Sätze (Prozent des Grundpreises pro Nacht, werden nicht addiert)",
+      "weekend": "Wochenende (Nacht auf Samstag und Sonntag)",
+      "weekendNote": "nur bei Aufenthalten, die nicht länger als ${nights} sind",
+      "holiday": "Feiertag",
+      "holidayNote": "nicht bei einem Aufenthalt mit einer Nacht zwischen ${from} und ${to}",
+      "easter": "Nacht über Ostern",
+      "easterNote": "über Ostern nur die Nächte auf diese Tage: ${days}",
+      "christmas": "Weihnachten",
+      "christmasNote": "der ganze Aufenthalt, wenn er die Nächte auf ${days} enthält; hat Vorrang vor Silvester",
+      "silvester": "Silvester",
+      "silvesterNote": "der ganze Aufenthalt, wenn er die Nacht auf ${days} enthält",
+      "holidaysHeader": "Feiertage",
+      "limitsHeader": "Einschränkungen für Buchungen über die Website",
+      "limitsInfo": "Sperrzeiten und manuelle Buchungen in der Verwaltung können sie umgehen, Buchungen im Namen eines Gastes nicht.",
+      "limitMin": "Kürzester Aufenthalt",
+      "limitMax": "Längster Aufenthalt",
+      "limitChristmas": "Über Weihnachten mindestens",
+      "limitSilvester": "Über Silvester mindestens",
+      "limitEaster": "Über Ostern mindestens",
+      "limitSummer": "Ein Aufenthalt mit einer Nacht zwischen ${from} und ${to} muss genau so lang sein",
+      "minOne": "Wählen Sie mindestens eine Nacht: die Abreise muss nach der Anreise liegen.",
+      "surchargeInfo": "Die Reinigung wird nicht vervielfacht."
+    },
     "nav": {
       "title": "Verwaltung",
       "reservations": "Buchungen",
       "reviews": "Bewertungen",
       "ical": "Kalender",
+      "pricing": "Preise",
       "settings": "Einstellungen"
     },
     "filter": {
@@ -755,6 +824,7 @@
       "formatHtml": "HTML",
       "formatText": "Text",
       "stateChanged": "Der Status der Buchung hat sich inzwischen geändert. Wählen Sie die Aktion bitte erneut.",
+      "changedMeanwhile": "Der Eintrag wurde inzwischen von jemand anderem geändert. Die aktuelle Version wurde geladen. Prüfen Sie bitte die Angaben und wiederholen Sie die Aktion.",
       "pickAction": "Wählen Sie eine Aktion.",
       "noActions": "Bei dieser Buchung ist derzeit keine Statusänderung möglich."
     },
@@ -838,6 +908,10 @@
       "back": "Zurück"
     },
     "settings": {
+      "heading": "Einstellungen",
+      "save": "Speichern",
+      "saved": "Einstellungen gespeichert.",
+      "invalidValue": "Prüfen Sie diesen Wert.",
       "label": "Ferienhaus",
       "ownerHeader": "Anfragen und Hinweise",
       "ownerEmail": "E-Mail des Eigentümers",

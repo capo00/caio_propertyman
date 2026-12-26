@@ -4,6 +4,7 @@ import calendarApi from "./calendar/api.js";
 import reviewApi from "./review/api.js";
 import icalFeedApi from "./ical-feed/api.js";
 import invoiceApi from "./invoice/api.js";
+import settingsApi from "./app-settings/api.js";
 
 export default {
   ...reservationApi,
@@ -11,6 +12,8 @@ export default {
   ...reviewApi,
   ...icalFeedApi,
   ...invoiceApi,
+  // Nahrazuje `sys/settings/adminGet` a `update` stacku, aby Nastavení šlo i `operatives`.
+  ...settingsApi,
 
   // Identity a role (`identity/adminList`, `identity/update`, `member/set`, …). Knihovna
   // je schválně nemountuje sama -- appka rozhoduje, jestli je chce (caio-server README,

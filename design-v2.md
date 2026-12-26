@@ -203,11 +203,13 @@ přesně proto existuje.
 
 ### API
 
-Všechno `auth: ["authorities"]`. Veřejné `reservation/create`, `availability/get` a `price/calculate`
+Všechno `auth: ["authorities", "operatives"]` (`shared/roles.js`; správa identit jen `authorities`). Veřejné `reservation/create`, `availability/get` a `price/calculate`
 zůstávají **beze změny** — do veřejné cesty se nesahá.
 
 | Use case | Metoda | dtoIn | dtoOut |
 |---|---|---|---|
+| `price/rules` | get | — | pravidla ceníku s čísly |
+| `price/breakdown` | get | `{ dateFrom, dateTo }` | `{ nightList, cleaning, subtotal, rounding, totalPrice, warningList }` |
 | `reservation/list` | get | `{ state, source, dateFrom, dateTo, pageInfo }` (vše volitelné) | `{ itemList, pageInfo }` |
 | `reservation/createManual` | post | `{ dateFrom, dateTo, guestCount?, contact?, reason?, note?, totalPrice? }` | záznam |
 | `reservation/update` | post | `{ id, ...změny }` | záznam |

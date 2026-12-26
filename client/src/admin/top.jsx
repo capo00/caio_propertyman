@@ -10,6 +10,7 @@ const NAV = [
   { code: "reservations", href: "reservations" },
   { code: "reviews", href: "reviews" },
   { code: "ical", href: "ical" },
+  { code: "pricing", href: "pricing" },
   { code: "settings", href: "settings" },
 ];
 

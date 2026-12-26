@@ -76,3 +76,15 @@ test("every reason of a reservation field error has a text in every language", (
   const prefix = "caio-propertyman/reservation";
   assert.deepEqual(missingTexts(`${prefix}/invalidDtoIn`, [...new Set(reasonList)].map((reason) => `${prefix}/${reason}`)), []);
 });
+
+test("a save over someone else's change (409 <module>/revMismatch) has a text in every language", () => {
+  // Kód skládá caio-server `Dao.update` z `codePrefix` daa (review, icalFeed), u rezervace crud
+  // (`assertRev`). Bez textu by formulář ukázal obecné „Akce se nepodařila“ z `caio-propertyman/*`.
+  const problems = [];
+  for (const prefix of ["reservation", "review", "icalFeed"].map((module) => `caio-propertyman/${module}`)) {
+    for (const [lang, lsi] of Object.entries(LSI)) {
+      if (typeof lsi.errors?.[`${prefix}/revMismatch`] !== "string") problems.push(`${lang}: errors["${prefix}/revMismatch"]`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});

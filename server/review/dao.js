@@ -5,7 +5,9 @@ import { Dao } from "caio-server";
 // `guestId` ani `reservationId`. Nemá je co plnit (design-v2.md § 7).
 class ReviewDao extends Dao {
   constructor() {
-    super("review");
+    // `codePrefix`: souběžná úprava (`sys.rev`) je 409 `caio-propertyman/review/revMismatch`, ne
+    // obecné `caio-server-dao/revMismatch` -- klient k ní má text v `errors`.
+    super("review", { codePrefix: "caio-propertyman/review" });
   }
 
   // Vrací se (ne awaituje) -- safety net v konstruktoru Dao z toho chytí případné odmítnutí.
