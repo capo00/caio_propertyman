@@ -165,7 +165,7 @@
     },
     "winter": {
       "question": "Czy dom nadaje się także na zimę?",
-      "answer": "Tak. Jest ogrzewany elektrycznym ogrzewaniem centralnym, więc wystarczy przekręcić termostat, a w części wspólnej jest do tego kominek. Do domu można dojechać samochodem także zimą."
+      "answer": "Tak. Jest ogrzewany kotłem elektrycznym, a w części wspólnej jest do tego kominek. Do domu można dojechać samochodem także zimą."
     },
     "bikes": {
       "question": "Gdzie możemy zostawić rowery?",
@@ -917,7 +917,7 @@
       "ownerEmail": "E-mail właściciela",
       "ownerEmailInfo": "Tutaj trafiają nowe zapytania o rezerwację i powiadomienia o zaległej zaliczce. Puste = nic nie jest wysyłane.",
       "arrivalHeader": "Przyjazd",
-      "arrivalInfo": "Wi-Fi w e-mailu z informacjami o przyjeździe: nazwa sieci, hasło i kod QR do połączenia. Bez nazwy sieci e-mail pominie Wi-Fi. Pozostały tekst e-maila (parking, klucze, woda, ogrzewanie) jest stały.",
+      "arrivalInfo": "Wi-Fi w e-mailu z informacjami o przyjeździe: nazwa sieci, hasło i kod QR do połączenia. Bez nazwy sieci e-mail pominie Wi-Fi. Pozostały tekst e-maila (parking, klucze, woda) jest stały.",
       "wifiName": "Wi-Fi: nazwa sieci",
       "wifiPassword": "Wi-Fi: hasło",
       "paymentHeader": "Płatności",

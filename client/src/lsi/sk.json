@@ -165,7 +165,7 @@
     },
     "winter": {
       "question": "Je zrub vhodný aj v zime?",
-      "answer": "Áno. Vykuruje sa elektrickým ústredným kúrením, takže stačí otočiť termostatom, a k tomu sú v spoločenskej časti krbové kachle. K zrubu sa dá autom dostať aj v zime."
+      "answer": "Áno. Vykuruje sa elektrickým kotlom a k tomu sú v spoločenskej časti krbové kachle. K zrubu sa dá autom dostať aj v zime."
     },
     "bikes": {
       "question": "Kam dáme bicykle?",
@@ -917,7 +917,7 @@
       "ownerEmail": "E-mail majiteľa",
       "ownerEmailInfo": "Sem chodia nové žiadosti o rezerváciu a upozornenia na zálohu po splatnosti. Prázdne = nechodí nič.",
       "arrivalHeader": "Príchod",
-      "arrivalInfo": "Wi-Fi v e-maile s informáciami k príchodu: názov siete, heslo a QR kód na pripojenie. Bez názvu siete e-mail Wi-Fi vynechá. Ostatný text e-mailu (parkovanie, kľúče, voda, kúrenie) je pevný.",
+      "arrivalInfo": "Wi-Fi v e-maile s informáciami k príchodu: názov siete, heslo a QR kód na pripojenie. Bez názvu siete e-mail Wi-Fi vynechá. Ostatný text e-mailu (parkovanie, kľúče, voda) je pevný.",
       "wifiName": "Wi-Fi: názov siete",
       "wifiPassword": "Wi-Fi: heslo",
       "paymentHeader": "Platby",

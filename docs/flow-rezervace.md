@@ -551,13 +551,12 @@ Kontakt:  {telefon}
 🚗 Parkování — autobusová otočka 20 m před chalupou, nebo na pozemku za vraty, ne na příjezdové cestě
 🔑 Vstup do roubenky — schránka na klíče napravo od dveří, postup otevření ve 4 krocích (krok 3: „Zadejte kód {kód} a potvrďte.“), který klíč je od čeho
 💧 Teplá voda — nahodit jističe č. 14 a 15 (bojlery), teplá voda do 30 minut
-🌡️ Vytápění a nastavení teploty — termostat v kuchyni, 21 °C ve 3 krocích, nepřetápět radiátory
 🧺 Co pro Vás máme připraveno — osuška a ručník pro každého, utěrka, houbička a prostředek na nádobí
 [📶 Wi-Fi
  Síť:   {z Nastavení}
  Heslo: {z Nastavení}
  {QR kód pro připojení} Naskenujte fotoaparátem telefonu a připojíte se bez opisování hesla.]
-🏡 Při odjezdu Vás prosíme o: termostat na 14 °C, vypnout jističe 14 a 15, klíče zpět do schránky
+🏡 Při odjezdu Vás prosíme o: vypnout jističe 14 a 15, klíče zpět do schránky
 
 Věříme, že si pobyt u nás krásně užijete, odpočinete si a budete se v roubence cítit jako doma.
 Roubený ráj

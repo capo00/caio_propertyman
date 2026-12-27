@@ -165,7 +165,7 @@
     },
     "winter": {
       "question": "Is the cottage suitable in winter too?",
-      "answer": "Yes. It has electric central heating, so all you need to do is turn up the thermostat, and there's also a wood-burning stove in the living area. The cottage can be reached by car in winter as well."
+      "answer": "Yes. It is heated by an electric boiler, and there's also a wood-burning stove in the living area. The cottage can be reached by car in winter as well."
     },
     "bikes": {
       "question": "Where can we keep our bikes?",
@@ -917,7 +917,7 @@
       "ownerEmail": "Owner's e-mail",
       "ownerEmailInfo": "New booking requests and overdue deposit notices go here. Empty = nothing is sent.",
       "arrivalHeader": "Arrival",
-      "arrivalInfo": "Wi-Fi in the arrival information e-mail: network name, password and a QR code to connect. Without a network name the e-mail leaves the Wi-Fi out. The rest of the e-mail (parking, keys, water, heating) is fixed text.",
+      "arrivalInfo": "Wi-Fi in the arrival information e-mail: network name, password and a QR code to connect. Without a network name the e-mail leaves the Wi-Fi out. The rest of the e-mail (parking, keys, water) is fixed text.",
       "wifiName": "Wi-Fi: network name",
       "wifiPassword": "Wi-Fi: password",
       "paymentHeader": "Payments",

@@ -165,7 +165,7 @@
     },
     "winter": {
       "question": "Je roubenka vhodná i v zimě?",
-      "answer": "Ano. Vytápí se elektrickým ústředním topením, takže stačí otočit termostatem, a k tomu jsou ve společenské části krbová kamna. K roubence se dá dojet autem i v zimě."
+      "answer": "Ano. Vytápí se elektrickým kotlem a k tomu jsou ve společenské části krbová kamna. K roubence se dá dojet autem i v zimě."
     },
     "bikes": {
       "question": "Kam dáme kola?",
@@ -917,7 +917,7 @@
       "ownerEmail": "E-mail majitele",
       "ownerEmailInfo": "Sem chodí nové žádosti o rezervaci a upozornění na zálohu po splatnosti. Prázdné = nechodí nic.",
       "arrivalHeader": "Příjezd",
-      "arrivalInfo": "Wi-Fi v e-mailu s informacemi k příjezdu: název sítě, heslo a QR kód pro připojení. Bez názvu sítě e-mail Wi-Fi vynechá. Ostatní text e-mailu (parkování, klíče, voda, topení) je pevný.",
+      "arrivalInfo": "Wi-Fi v e-mailu s informacemi k příjezdu: název sítě, heslo a QR kód pro připojení. Bez názvu sítě e-mail Wi-Fi vynechá. Ostatní text e-mailu (parkování, klíče, voda) je pevný.",
       "wifiName": "Wi-Fi: název sítě",
       "wifiPassword": "Wi-Fi: heslo",
       "paymentHeader": "Platby",

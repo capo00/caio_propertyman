@@ -165,7 +165,7 @@
     },
     "winter": {
       "question": "Eignet sich das Blockhaus auch für den Winter?",
-      "answer": "Ja. Es wird mit einer elektrischen Zentralheizung beheizt, Sie müssen also nur am Thermostat drehen, und im Wohnbereich gibt es zusätzlich einen Kaminofen. Das Haus ist auch im Winter mit dem Auto erreichbar."
+      "answer": "Ja. Es wird mit einem Elektrokessel beheizt, und im Wohnbereich gibt es zusätzlich einen Kaminofen. Das Haus ist auch im Winter mit dem Auto erreichbar."
     },
     "bikes": {
       "question": "Wo können wir unsere Fahrräder unterstellen?",
@@ -917,7 +917,7 @@
       "ownerEmail": "E-Mail des Eigentümers",
       "ownerEmailInfo": "Hierher gehen neue Buchungsanfragen und Hinweise auf überfällige Anzahlungen. Leer = es wird nichts gesendet.",
       "arrivalHeader": "Anreise",
-      "arrivalInfo": "WLAN in der E-Mail mit den Informationen zur Anreise: Netzwerkname, Passwort und ein QR-Code zum Verbinden. Ohne Netzwerknamen lässt die E-Mail das WLAN weg. Der übrige Text der E-Mail (Parken, Schlüssel, Wasser, Heizung) ist fest vorgegeben.",
+      "arrivalInfo": "WLAN in der E-Mail mit den Informationen zur Anreise: Netzwerkname, Passwort und ein QR-Code zum Verbinden. Ohne Netzwerknamen lässt die E-Mail das WLAN weg. Der übrige Text der E-Mail (Parken, Schlüssel, Wasser) ist fest vorgegeben.",
       "wifiName": "WLAN: Netzwerkname",
       "wifiPassword": "WLAN: Passwort",
       "paymentHeader": "Zahlungen",

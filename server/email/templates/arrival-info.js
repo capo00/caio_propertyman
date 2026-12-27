@@ -1,7 +1,7 @@
 // H7 — Arrival information (guest). Sent before arrival by the owner from the admin
 // (`reservation/sendEmail`, docs/proposal-admin-emails.md), not by a cron.
 //
-// The practical information (parking, the key box, hot water, heating, what is ready, departure) is
+// The practical information (parking, the key box, hot water, what is ready, departure) is
 // the owner's text from 2026-11-18, the same for every stay, translated into every web language. The
 // key box code is different for every stay: the owner fills it in when sending (`keyCode`), the
 // e-mail shows it framed at the top and in the opening steps; without it the e-mail is not rendered.
@@ -44,12 +44,6 @@ const TEXTS = {
       title: "💧 Teplá voda",
       text: "Hned za vstupními dveřmi uvnitř roubenky najdete pojistkovou skříňku. Prosíme, nahoďte jističe č. 14 a 15, které napájejí bojlery. Přibližně do 30 minut budete mít k dispozici teplou vodu.",
     },
-    heating: {
-      title: "🌡️ Vytápění a nastavení teploty",
-      intro: "V kuchyni u dveří najdete termostat. Pro nastavení požadované teploty postupujte následovně:",
-      steps: ["Zmáčkněte otočné kolečko.", "Otočením nastavte požadovanou teplotu 21 °C.", "Opětovným zmáčknutím nastavení potvrďte."],
-      note: "Menší ložnice se vytopí poměrně rychle, proto doporučujeme nezvyšovat teplotu přímo na jednotlivých radiátorech. Nastavení na termostatu by mělo zajistit příjemnou teplotu v celé roubence.",
-    },
     ready: {
       title: "🧺 Co pro Vás máme připraveno",
       text: "Pro každého hosta je připravena jedna osuška a jeden ručník. V kuchyni na Vás čeká také utěrka, houbička na nádobí a prostředek na mytí nádobí.",
@@ -61,7 +55,6 @@ const TEXTS = {
     departure: {
       title: "🏡 Při odjezdu Vás prosíme o:",
       items: [
-        "Nastavení termostatu na 14 °C (stejným způsobem jako při příjezdu).",
         "Vypnutí jističů č. 14 a 15 (oba bojlery).",
         "Vrácení klíčů do schránky na klíče a její uzavření.",
       ],
@@ -95,12 +88,6 @@ const TEXTS = {
       title: "💧 Hot water",
       text: "Just inside the front door you will find the fuse box. Please switch on circuit breakers no. 14 and 15, which power the water heaters. Hot water will be available in about 30 minutes.",
     },
-    heating: {
-      title: "🌡️ Heating and temperature",
-      intro: "The thermostat is in the kitchen by the door. To set the temperature:",
-      steps: ["Press the dial.", "Turn it to set the temperature to 21 °C.", "Press it again to confirm."],
-      note: "The smaller bedroom warms up quite quickly, so we recommend not turning up the individual radiators. The thermostat setting should keep the whole cottage at a pleasant temperature.",
-    },
     ready: {
       title: "🧺 What we have ready for you",
       text: "Each guest has one bath towel and one hand towel. In the kitchen you will also find a tea towel, a dish sponge and washing-up liquid.",
@@ -112,7 +99,6 @@ const TEXTS = {
     departure: {
       title: "🏡 When you leave, please:",
       items: [
-        "Set the thermostat to 14 °C (the same way as on arrival).",
         "Switch off circuit breakers no. 14 and 15 (both water heaters).",
         "Put the keys back in the key box and close it.",
       ],
@@ -146,12 +132,6 @@ const TEXTS = {
       title: "💧 Warmwasser",
       text: "Gleich hinter der Eingangstür finden Sie den Sicherungskasten. Bitte schalten Sie die Sicherungen Nr. 14 und 15 ein, die die Warmwasserspeicher versorgen. Nach etwa 30 Minuten haben Sie warmes Wasser.",
     },
-    heating: {
-      title: "🌡️ Heizung und Temperatur",
-      intro: "Das Thermostat befindet sich in der Küche an der Tür. So stellen Sie die gewünschte Temperatur ein:",
-      steps: ["Drücken Sie den Drehknopf.", "Stellen Sie durch Drehen die gewünschte Temperatur von 21 °C ein.", "Bestätigen Sie die Einstellung durch erneutes Drücken."],
-      note: "Das kleinere Schlafzimmer heizt sich recht schnell auf, daher empfehlen wir, die Temperatur nicht direkt an den einzelnen Heizkörpern zu erhöhen. Die Einstellung am Thermostat sollte im ganzen Haus für eine angenehme Temperatur sorgen.",
-    },
     ready: {
       title: "🧺 Was wir für Sie vorbereitet haben",
       text: "Für jeden Gast liegen ein Badetuch und ein Handtuch bereit. In der Küche finden Sie außerdem ein Geschirrtuch, einen Spülschwamm und Spülmittel.",
@@ -163,7 +143,6 @@ const TEXTS = {
     departure: {
       title: "🏡 Bei der Abreise bitten wir Sie:",
       items: [
-        "das Thermostat auf 14 °C zu stellen (genauso wie bei der Anreise),",
         "die Sicherungen Nr. 14 und 15 (beide Warmwasserspeicher) auszuschalten,",
         "die Schlüssel in den Schlüsselsafe zurückzulegen und ihn zu schließen.",
       ],
@@ -197,12 +176,6 @@ const TEXTS = {
       title: "💧 Ciepła woda",
       text: "Zaraz za drzwiami wejściowymi, wewnątrz domu, znajduje się skrzynka z bezpiecznikami. Prosimy włączyć bezpieczniki nr 14 i 15, które zasilają bojlery. Ciepła woda będzie dostępna po około 30 minutach.",
     },
-    heating: {
-      title: "🌡️ Ogrzewanie i ustawienie temperatury",
-      intro: "Termostat znajduje się w kuchni przy drzwiach. Aby ustawić temperaturę:",
-      steps: ["Nacisnąć pokrętło.", "Obracając, ustawić temperaturę 21 °C.", "Ponownie nacisnąć, aby zatwierdzić ustawienie."],
-      note: "Mniejsza sypialnia nagrzewa się dość szybko, dlatego nie zalecamy podkręcania temperatury bezpośrednio na poszczególnych grzejnikach. Ustawienie termostatu powinno zapewnić przyjemną temperaturę w całym domu.",
-    },
     ready: {
       title: "🧺 Co dla Państwa przygotowaliśmy",
       text: "Dla każdego gościa przygotowany jest jeden ręcznik kąpielowy i jeden ręcznik do rąk. W kuchni czeka też ściereczka, gąbka do naczyń i płyn do mycia naczyń.",
@@ -214,7 +187,6 @@ const TEXTS = {
     departure: {
       title: "🏡 Przy wyjeździe prosimy o:",
       items: [
-        "ustawienie termostatu na 14 °C (tak samo jak przy przyjeździe),",
         "wyłączenie bezpieczników nr 14 i 15 (oba bojlery),",
         "odłożenie kluczy do skrytki i jej zamknięcie.",
       ],
@@ -248,12 +220,6 @@ const TEXTS = {
       title: "💧 Teplá voda",
       text: "Hneď za vstupnými dverami vo vnútri zrubu nájdete poistkovú skrinku. Prosíme, zapnite ističe č. 14 a 15, ktoré napájajú bojlery. Približne do 30 minút budete mať k dispozícii teplú vodu.",
     },
-    heating: {
-      title: "🌡️ Vykurovanie a nastavenie teploty",
-      intro: "V kuchyni pri dverách nájdete termostat. Na nastavenie požadovanej teploty postupujte takto:",
-      steps: ["Stlačte otočné koliesko.", "Otočením nastavte požadovanú teplotu 21 °C.", "Opätovným stlačením nastavenie potvrďte."],
-      note: "Menšia spálňa sa vykúri pomerne rýchlo, preto odporúčame nezvyšovať teplotu priamo na jednotlivých radiátoroch. Nastavenie na termostate by malo zabezpečiť príjemnú teplotu v celom zrube.",
-    },
     ready: {
       title: "🧺 Čo pre Vás máme pripravené",
       text: "Pre každého hosťa je pripravená jedna osuška a jeden uterák. V kuchyni na Vás čaká aj utierka, hubka na riad a prostriedok na umývanie riadu.",
@@ -265,7 +231,6 @@ const TEXTS = {
     departure: {
       title: "🏡 Pri odchode Vás prosíme o:",
       items: [
-        "Nastavenie termostatu na 14 °C (rovnakým spôsobom ako pri príchode).",
         "Vypnutie ističov č. 14 a 15 (oba bojlery).",
         "Vrátenie kľúčov do schránky na kľúče a jej zatvorenie.",
       ],
@@ -303,10 +268,6 @@ function body(c, t) {
     p(t.entry.keys),
     heading(t.water.title),
     p(t.water.text),
-    heading(t.heating.title),
-    p(t.heating.intro),
-    steps(t.heating.steps),
-    p(t.heating.note),
     heading(t.ready.title),
     p(t.ready.text),
     wifiName && heading(t.wifi.title),

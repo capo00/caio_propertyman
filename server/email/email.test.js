@@ -234,11 +234,21 @@ test("arrival e-mail: fixed practical text, Wi-Fi from the Settings with a QR co
   assert.match(mail.text, /🚗 Parkování\n\nIdeální místo k zaparkování je autobusová otočka/);
   assert.match(mail.text, /1\. Odklopte kryt schránky směrem dolů\.\n2\. /);
   assert.match(mail.text, /jističe č\. 14 a 15/);
-  assert.match(mail.text, /- Nastavení termostatu na 14 °C/);
+  assert.match(mail.text, /- Vypnutí jističů č\. 14 a 15/);
   assert.match(mail.text, /Síť: +Roubeny raj\nHeslo: +heslo;123/);
   assert.match(mail.html, /<ol /);
   assert.deepEqual(mail.attachments.map((a) => a.filename), ["wifi.png"]);
   assert.ok(mail.html.includes(`cid:${mail.attachments[0].cid}`));
+});
+
+test("arrival e-mail does not mention the thermostat or temperatures in any language", async () => {
+  const [code, , reservation, options] = SAMPLES.find(([c]) => c === "arrivalInfo");
+  for (const lang of emailLanguages()) {
+    const mail = await renderEmail(code, reservation, { ...options, lang });
+    for (const part of ["subject", "text", "html"]) {
+      assert.doesNotMatch(mail[part], /thermostat|termostat|°C/i, `${lang} ${part}`);
+    }
+  }
 });
 
 test("arrival e-mail without the key box code fails instead of going out without it", async () => {
